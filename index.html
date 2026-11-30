@@ -17,17 +17,17 @@
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
           },
           colors: {
-            bgBase: '#191612',
-            bgCard: '#231f1a',
-            bgCardHover: '#2b2620',
-            borderWarm: '#383129',
-            textMain: '#f2ebe1',
-            textMuted: '#a89f91',
-            accentAmber: '#e8a855',
-            accentSage: '#98b865',
-            accentTerra: '#d97746',
-            accentSky: '#6ba3be',
-            accentLavender: '#9b82b8',
+            bgBase: '#f4efe6',        /* 泛黃新聞紙主背景 */
+            bgCard: '#fbf8f1',        /* 較亮紙張卡片底色 */
+            bgCardHover: '#ebe4d5',   /* 滑鼠移過時的紙張陰影 */
+            borderWarm: '#1a1917',    /* 報紙油墨黑框線 */
+            textMain: '#1a1917',      /* 報紙鉛字深炭黑 */
+            textMuted: '#59544b',     /* 次要油墨灰褐色 */
+            accentAmber: '#b83a2d',   /* 主強調色：紐約客報社朱紅 */
+            accentSage: '#3b5e47',    /* 次強調色：復古森林墨綠 */
+            accentTerra: '#b83a2d',   /* 伴手禮強調色：報社朱紅 */
+            accentSky: '#2b4c65',     /* 提醒強調色：復古海軍藍 */
+            accentLavender: '#5c4766',/* 彈性日強調色：復古深紫 */
           }
         }
       }
@@ -39,9 +39,15 @@
       box-sizing: border-box;
     }
     body {
-      background-color: #191612;
-      color: #f2ebe1;
+      background-color: #f4efe6;
+      color: #1a1917;
       overflow-x: hidden;
+    }
+    /* 報紙雙線報頭裝飾 */
+    .newspaper-double-border {
+      border-top: 3px solid #1a1917;
+      border-bottom: 1px solid #1a1917;
+      box-shadow: 0 3px 0 0 #f4efe6, 0 4px 0 0 #1a1917;
     }
     /* 優雅細捲軸 */
     ::-webkit-scrollbar {
@@ -49,14 +55,14 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #191612;
+      background: #f4efe6;
     }
     ::-webkit-scrollbar-thumb {
-      background: #383129;
-      border-radius: 9999px;
+      background: #c7bfb0;
+      border-radius: 2px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #52483c;
+      background: #8c8476;
     }
     /* 地圖圖釘光暈動畫 */
     @keyframes pulseRing {
@@ -120,14 +126,20 @@
   <!-- 左側面板：標題、頁籤與行程內容 (電腦版 42% 寬度，可獨立捲動) -->
   <aside id="left-panel" class="w-full lg:w-[42%] xl:w-[40%] flex-shrink-0 bg-bgBase border-r border-borderWarm flex flex-col lg:h-screen overflow-y-auto">
     
-    <!-- 頂部標題區 (電腦版顯示) -->
-    <header class="hidden lg:block px-6 pt-6 pb-4">
-      <p class="text-xs tracking-[0.22em] text-textMuted font-mono uppercase mb-1.5">
-        NEW YORK · MANHATTAN · FIELD NOTES
-      </p>
-      <h1 class="text-2xl xl:text-[28px] font-bold tracking-tight text-textMain">
-        紐約・曼哈頓 5天5夜行
-      </h1>
+    <!-- 頂部報頭區 (電腦版顯示) -->
+    <header class="hidden lg:block px-6 pt-5 pb-3">
+      <div class="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] text-textMuted uppercase mb-1.5">
+        <span>VOL. 2026 · MANHATTAN EDITION</span>
+        <span>PRICE: FREE</span>
+      </div>
+      <div class="newspaper-double-border py-2.5 text-center">
+        <h1 class="font-serif text-2xl xl:text-[29px] font-black tracking-tight text-textMain">
+          紐約・曼哈頓 5天5夜行
+        </h1>
+        <p class="text-[11px] font-mono tracking-[0.22em] text-textMuted uppercase mt-1">
+          THE NEW YORK FIELD NOTES · APR 24–29
+        </p>
+      </div>
     </header>
 
     <!-- 主功能頁籤 (3 個主頁籤) -->
@@ -336,7 +348,7 @@
   </aside>
 
   <!-- 右側面板：曼哈頓互動極簡示意地圖 (電腦版 58% 寬度，固定視窗) -->
-  <section id="right-panel" class="hidden lg:flex lg:w-[58%] xl:w-[60%] h-[calc(100vh-57px)] lg:h-screen bg-[#15120e] relative overflow-hidden select-none flex-col">
+  <section id="right-panel" class="hidden lg:flex lg:w-[58%] xl:w-[60%] h-[calc(100vh-57px)] lg:h-screen bg-[#ebe4d5] relative overflow-hidden select-none flex-col">
     
     <!-- 左上角指北針 -->
     <div class="absolute top-4 left-4 z-20 w-10 h-12 rounded-xl bg-bgCard/90 backdrop-blur-md border border-borderWarm flex flex-col items-center justify-center text-textMuted shadow-lg pointer-events-none">
@@ -381,20 +393,20 @@
       <defs>
         <!-- 微妙網格背景 -->
         <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#221e19" stroke-width="1" />
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dfd7c8" stroke-width="1" />
         </pattern>
       </defs>
 
       <!-- 背景底圖 -->
-      <rect width="800" height="960" fill="#15120e" />
+      <rect width="800" height="960" fill="#ebe4d5" />
       <rect width="800" height="960" fill="url(#grid-pattern)" />
 
       <!-- 可縮放與平移的地圖圖層群組 -->
       <g id="map-viewport" transform="translate(0, 0) scale(1)">
 
         <!-- 哈德遜河 (Hudson River) 與 東河 (East River) 意象水岸 -->
-        <path d="M 0,0 L 145,0 L 135,340 L 125,680 L 135,960 L 0,960 Z" fill="#13181c" />
-        <text x="68" y="470" fill="#3a4c59" font-size="13" font-family="Inter, sans-serif" letter-spacing="4" transform="rotate(-90 68 470)" text-anchor="middle">
+        <path d="M 0,0 L 145,0 L 135,340 L 125,680 L 135,960 L 0,960 Z" fill="#dce3e6" />
+        <text x="68" y="470" fill="#5a717d" font-size="13" font-family="Inter, sans-serif" letter-spacing="4" transform="rotate(-90 68 470)" text-anchor="middle">
           HUDSON RIVER 哈德遜河
         </text>
 
@@ -404,7 +416,7 @@
         </text>
 
         <!-- 曼哈頓島陸地輪廓 -->
-        <path d="M 145,0 L 675,0 L 670,300 L 680,620 L 665,960 L 135,960 L 125,680 L 135,340 Z" fill="#1b1814" stroke="#2e2821" stroke-width="2" />
+        <path d="M 145,0 L 675,0 L 670,300 L 680,620 L 665,960 L 135,960 L 125,680 L 135,340 Z" fill="#f7f3eb" stroke="#1a1917" stroke-width="2" />
 
         <!-- ==================== 區域色塊 ==================== -->
         
