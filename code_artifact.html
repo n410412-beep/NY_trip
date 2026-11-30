@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紐約・曼哈頓 口袋地圖 | NEW YORK · MANHATTAN FIELD NOTES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            bgBase: '#191612',
+            bgCard: '#231f1a',
+            bgCardHover: '#2b2620',
+            borderWarm: '#383129',
+            textMain: '#f2ebe1',
+            textMuted: '#a89f91',
+            accentAmber: '#e8a855',
+            accentSage: '#98b865',
+            accentTerra: '#d97746',
+            accentSky: '#6ba3be',
+            accentLavender: '#9b82b8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 自訂捲軸與動畫細節 */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #191612;
+      color: #f2ebe1;
+      overflow-x: hidden;
+    }
+    /* 優雅細捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #191612;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #383129;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52483c;
+    }
+    /* 地圖圖釘光暈動畫 */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.75;
+      }
+      70% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+    .pin-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    .pin-group {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .pin-group:hover {
+      transform: scale(1.14);
+    }
+    .pin-group.is-active {
+      transform: scale(1.22);
+    }
+    #map-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #map-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row lg:h-screen lg:overflow-hidden antialiased selection:bg-accentAmber/30 selection:text-textMain">
+
+  <!-- 手機版頂部視圖切換器 (僅在 < lg 顯示) -->
+  <div class="lg:hidden sticky top-0 z-30 bg-bgBase/95 backdrop-blur-md border-b border-borderWarm px-4 py-2.5 flex items-center justify-between">
+    <div>
+      <p class="text-[10px] tracking-[0.2em] text-textMuted font-mono uppercase">NEW YORK · MANHATTAN</p>
+      <h1 class="text-base font-bold text-textMain">紐約・曼哈頓 口袋地圖</h1>
+    </div>
+    <div class="flex bg-bgCard p-1 rounded-xl border border-borderWarm">
+      <button id="mobile-btn-list" onclick="setMobileView('list')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-accentAmber text-bgBase transition">
+        📋 行程清單
+      </button>
+      <button id="mobile-btn-map" onclick="setMobileView('map')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-textMuted hover:text-textMain transition">
+        🗺️ 示意地圖
+      </button>
+    </div>
+  </div>
+
+  <!-- 左側面板：標題、頁籤與行程內容 (電腦版 42% 寬度，可獨立捲動) -->
+  <aside id="left-panel" class="w-full lg:w-[42%] xl:w-[40%] flex-shrink-0 bg-bgBase border-r border-borderWarm flex flex-col lg:h-screen overflow-y-auto">
+    
+    <!-- 頂部標題區 (電腦版顯示) -->
+    <header class="hidden lg:block px-6 pt-6 pb-4">
+      <p class="text-xs tracking-[0.22em] text-textMuted font-mono uppercase mb-1.5">
+        NEW YORK · MANHATTAN · FIELD NOTES
+      </p>
+      <h1 class="text-2xl xl:text-[28px] font-bold tracking-tight text-textMain">
+        紐約・曼哈頓 口袋地圖
+      </h1>
+    </header>
+
+    <!-- 主功能頁籤 (3 個主頁籤) -->
+    <nav class="px-4 lg:px-6 pt-3 lg:pt-1 pb-3 sticky top-[57px] lg:top-0 z-20 bg-bgBase/95 backdrop-blur-sm border-b border-borderWarm/60">
+      <div class="grid grid-cols-3 gap-1.5 bg-bgCard p-1.5 rounded-2xl border border-borderWarm">
+        <button onclick="switchMainTab('itinerary')" id="tab-btn-itinerary"
+          class="main-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-accentAmber text-bgBase shadow-sm">
+          <span>📅</span><span>行程</span>
+        </button>
+        <button onclick="switchMainTab('souvenirs')" id="tab-btn-souvenirs"
+          class="main-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-textMuted hover:text-textMain hover:bg-bgCardHover">
+          <span>🛒</span><span>伴手禮攻略</span>
+        </button>
+        <button onclick="switchMainTab('checkout')" id="tab-btn-checkout"
+          class="main-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-textMuted hover:text-textMain hover:bg-bgCardHover">
+          <span>🧳</span><span>退房與提醒</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 內容容器 -->
+    <main class="px-4 lg:px-6 py-4 flex-1 space-y-5 pb-12">
+
+      <!-- ==================== 頁籤 1：行程 ==================== -->
+      <section id="view-itinerary" class="space-y-4">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
+          4/24 (六) – 4/29 (四) 曼哈頓行程，一天一頁。點擊 <span class="text-accentAmber font-medium">📍 地點膠囊</span> 會在右側示意圖標出位置並聚焦，點擊「地圖 ↗」直接開啟 Google Maps。
+        </p>
+
+        <!-- 天數選擇按鈕網格 (Day 0 ~ Day 5) -->
+        <div id="day-selector-grid" class="grid grid-cols-3 gap-2">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <hr class="border-borderWarm/70" />
+
+        <!-- 當天行程詳情卡片 -->
+        <div id="day-detail-container" class="space-y-4">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 底部快速切換下一天按鈕 -->
+        <div id="next-day-footer" class="pt-2 flex justify-end">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- ==================== 頁籤 2：伴手禮攻略 ==================== -->
+      <section id="view-souvenirs" class="hidden space-y-4">
+        <!-- 重點採買店家卡片 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accentTerra/20 text-accentTerra border border-accentTerra/30 mb-1.5">
+                🛒 超級市場 · 伴手禮大本營
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-textMain">Trader Joe's (675 6th Ave 分店)</h2>
+            </div>
+            <div class="flex items-center gap-1 bg-bgBase px-2.5 py-1 rounded-xl border border-borderWarm text-xs font-semibold text-accentAmber">
+              <span>★ 4.6</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+            位於<span class="text-textMain font-medium">切爾西（Chelsea）與熨斗區／格林威治村交界</span>一帶，是採買平價零食、調味粉、堅果與經典帆布環保袋的高 CP 值去處。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs text-textMuted bg-bgBase/70 p-3 rounded-xl border border-borderWarm/70">
+            <span>🕒 營業時間：<strong class="text-textMain">每日 8:00 AM – 9:00 PM</strong></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button onclick="focusSpecialLocation('trader_joes')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-accentTerra/15 text-accentTerra border border-accentTerra/50 hover:bg-accentTerra hover:text-bgBase transition">
+              <span>📍 在示意圖標出位置</span>
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Trader+Joe's+675+6th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-medium text-textMuted hover:text-textMain bg-bgBase border border-borderWarm transition">
+              <span>Google 地圖 ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 逛街與打包實務建議 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <h3 class="text-sm font-bold text-accentAmber tracking-wide flex items-center gap-2">
+            <span>💡</span><span>採買動線與避坑建議</span>
+          </h3>
+          <ul class="space-y-3 text-xs sm:text-sm text-textMuted leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-accentSage font-bold mt-0.5">01</span>
+              <div>
+                <strong class="text-textMain block mb-0.5">高 CP 值自有品牌首選</strong>
+                店內自有品牌選擇豐富、價格親民，推薦鎖定：餅乾零食、堅果果乾、經典調味粉（如 Everything But The Bagel）與紐約限定帆布環保袋。
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-accentAmber font-bold mt-0.5">02</span>
+              <div>
+                <strong class="text-textMain block mb-0.5">避開下班與傍晚尖峰時段</strong>
+                熱門時段結帳隊伍非常長（雖然結帳速度算快），建議安排在 <span class="text-textMain">4/29 下午 15:00–17:00</span> 前往，逛完直接回飯店取行李最順路。
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-accentSky font-bold mt-0.5">03</span>
+              <div>
+                <strong class="text-textMain block mb-0.5">留意易碎品包裝與液體規範</strong>
+                玻璃罐裝醬料、果醬或蜂蜜屬於液體類，務必放進大行李箱託運；餅乾盒建議塞在衣物中間防壓碎，並預留回飯店重新整理行李的時間。
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 互動伴手禮清單 (自動儲存於瀏覽器) -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-textMain flex items-center gap-2">
+              <span>📝</span><span>隨手採買備忘錄（可勾選）</span>
+            </h3>
+            <span class="text-[11px] text-textMuted">自動儲存進度</span>
+          </div>
+          <div id="souvenir-checklist" class="space-y-2">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 頁籤 3：退房與提醒 ==================== -->
+      <section id="view-checkout" class="hidden space-y-4">
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accentSky/20 text-accentSky border border-accentSky/30">
+            📅 4/29 (週四) 返程日重點
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-textMain">退房、寄行李與赴機場實務提醒</h2>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+            銜接 <strong class="text-textMain">4/30 凌晨航班（5/1 返抵台灣）</strong>，最後一天在曼哈頓的時間軸與行李調度最關鍵。
+          </p>
+        </div>
+
+        <!-- 4 大核心提醒卡片 -->
+        <div class="space-y-3">
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentSage/20 text-accentSage font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-bold text-textMain">行李打包「先留空間」</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                退房當天早上（10:00–11:00）先將大部分衣物裝箱寄放，刻意留一點彈性空間；下午逛完 Trader Joe's 回飯店取行李時，就能順手把零食、伴手禮塞進去，減少額外手提袋數量。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentTerra/20 text-accentTerra font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-bold text-textMain">重要物品隨身不寄放</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                <span class="text-textMain font-medium">護照、電子機票資訊、錢包、行動電源（不可託運）與常用藥品</span>請隨身背著，千萬不要鎖進寄放在 Hilton 櫃檯的大行李箱裡，並收好行李寄存憑證。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentAmber/20 text-accentAmber font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-bold text-textMain">預留領行李與叫車緩衝</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                曼哈頓傍晚至晚間尖峰極容易塞車，建議提早約 30 分鐘（約 <span class="text-textMain font-medium">18:30</span>）回到 Hilton New York Times Square 領取行李並叫車，留足時間應付等電梯、領行李、重整戰利品與上車裝箱。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentLavender/20 text-accentLavender font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              4
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-bold text-textMain">3 人赴機場記得叫「大型車」</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                三人加上大件託運行李與伴手禮手提袋，使用 Uber / Lyft 叫車時務必選擇 <span class="text-textMain font-medium">UberXL / Lyft XL</span> 或大型休旅車款，避免後車廂塞不下。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 退房前隨身檢查表 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-textMain flex items-center gap-2">
+              <span>✅</span><span>4/29 退房前隨身確認清單</span>
+            </h3>
+            <span class="text-[11px] text-textMuted">自動儲存進度</span>
+          </div>
+          <div id="checkout-checklist" class="space-y-2">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </aside>
+
+  <!-- 右側面板：曼哈頓互動極簡示意地圖 (電腦版 58% 寬度，固定視窗) -->
+  <section id="right-panel" class="hidden lg:flex lg:w-[58%] xl:w-[60%] h-[calc(100vh-57px)] lg:h-screen bg-[#15120e] relative overflow-hidden select-none flex-col">
+    
+    <!-- 左上角指北針 -->
+    <div class="absolute top-4 left-4 z-20 w-10 h-12 rounded-xl bg-bgCard/90 backdrop-blur-md border border-borderWarm flex flex-col items-center justify-center text-textMuted shadow-lg pointer-events-none">
+      <span class="text-[11px] font-mono font-bold leading-none">N</span>
+      <span class="text-xs leading-none mt-0.5">↑</span>
+    </div>
+
+    <!-- 頂部中央：目前地圖模式提示膠囊 -->
+    <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+      <div id="map-status-badge" class="px-3.5 py-1.5 rounded-full bg-bgCard/90 backdrop-blur-md border border-borderWarm text-xs font-medium text-textMain shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <span id="map-badge-dot" class="w-2 h-2 rounded-full bg-accentSage"></span>
+        <span id="map-badge-text">Day 0 · 抵達與入住</span>
+      </div>
+    </div>
+
+    <!-- 右上角縮放與全區控制按鈕 -->
+    <div class="absolute top-4 right-4 z-20 flex flex-col gap-1.5">
+      <button onclick="zoomMap(0.25)" title="放大地圖"
+        class="w-10 h-10 rounded-xl bg-bgCard/95 hover:bg-bgCardHover border border-borderWarm text-textMain text-lg font-medium flex items-center justify-center shadow-lg transition active:scale-95">
+        +
+      </button>
+      <button onclick="zoomMap(-0.25)" title="縮小地圖"
+        class="w-10 h-10 rounded-xl bg-bgCard/95 hover:bg-bgCardHover border border-borderWarm text-textMain text-lg font-medium flex items-center justify-center shadow-lg transition active:scale-95">
+        −
+      </button>
+      <button onclick="resetMapView()" title="回到曼哈頓全區視角"
+        class="px-2.5 h-10 rounded-xl bg-bgCard/95 hover:bg-bgCardHover border border-borderWarm text-textMain text-xs font-semibold flex items-center justify-center shadow-lg transition active:scale-95">
+        全區
+      </button>
+    </div>
+
+    <!-- 左下角區域圖例提示 -->
+    <div class="absolute bottom-4 left-4 z-20 bg-bgCard/85 backdrop-blur-md border border-borderWarm rounded-xl px-3 py-2 text-[11px] text-textMuted flex flex-wrap items-center gap-x-3 gap-y-1 pointer-events-none">
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#243022] border border-[#496344]"></span>中央公園</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#2a231c] border border-[#6e563a]"></span>中城時代廣場</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#23262b] border border-[#4a5d6e]"></span>切爾西／格林威治村</span>
+      <span class="hidden sm:inline text-textMuted/70">· 拖曳可平移 / 滾輪縮放</span>
+    </div>
+
+    <!-- SVG 互動曼哈頓示意地圖 -->
+    <svg id="map-canvas" viewBox="0 0 800 960" class="w-full h-full">
+      <defs>
+        <!-- 微妙網格背景 -->
+        <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#221e19" stroke-width="1" />
+        </pattern>
+      </defs>
+
+      <!-- 背景底圖 -->
+      <rect width="800" height="960" fill="#15120e" />
+      <rect width="800" height="960" fill="url(#grid-pattern)" />
+
+      <!-- 可縮放與平移的地圖圖層群組 -->
+      <g id="map-viewport" transform="translate(0, 0) scale(1)">
+
+        <!-- 哈德遜河 (Hudson River) 與 東河 (East River) 意象水岸 -->
+        <path d="M 0,0 L 145,0 L 135,340 L 125,680 L 135,960 L 0,960 Z" fill="#13181c" />
+        <text x="68" y="470" fill="#3a4c59" font-size="13" font-family="Inter, sans-serif" letter-spacing="4" transform="rotate(-90 68 470)" text-anchor="middle">
+          HUDSON RIVER 哈德遜河
+        </text>
+
+        <path d="M 675,0 L 800,0 L 800,960 L 665,960 L 680,620 L 670,300 Z" fill="#13181c" />
+        <text x="735" y="470" fill="#3a4c59" font-size="13" font-family="Inter, sans-serif" letter-spacing="4" transform="rotate(90 735 470)" text-anchor="middle">
+          EAST RIVER 東河
+        </text>
+
+        <!-- 曼哈頓島陸地輪廓 -->
+        <path d="M 145,0 L 675,0 L 670,300 L 680,620 L 665,960 L 135,960 L 125,680 L 135,340 Z" fill="#1b1814" stroke="#2e2821" stroke-width="2" />
+
+        <!-- ==================== 區域色塊 ==================== -->
+        
+        <!-- 1. 中央公園 Central Park (上城區) -->
+        <g>
+          <rect x="285" y="45" width="230" height="225" rx="14" fill="#212b1f" stroke="#455c40" stroke-width="2.5" />
+          <text x="400" y="148" fill="#a7c49f" font-size="18" font-weight="700" text-anchor="middle">中央公園</text>
+          <text x="400" y="170" fill="#6f8769" font-size="12" font-family="Inter, sans-serif" text-anchor="middle">Central Park</text>
+        </g>
+
+        <!-- 2. 中城區 Midtown / Times Square (住宿大本營) -->
+        <g>
+          <rect x="230" y="305" width="265" height="175" rx="14" fill="#262019" stroke="#6b5338" stroke-width="2.5" />
+          <text x="435" y="335" fill="#d4b48c" font-size="15" font-weight="700" text-anchor="middle">中城區</text>
+          <text x="435" y="353" fill="#8f785c" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Midtown · Times Sq</text>
+        </g>
+
+        <!-- 3. 切爾西與熨斗區 Chelsea & Flatiron -->
+        <g>
+          <rect x="175" y="515" width="320" height="165" rx="14" fill="#202326" stroke="#455563" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="425" y="545" fill="#9fb5c7" font-size="15" font-weight="700" text-anchor="middle">切爾西 / 熨斗區</text>
+          <text x="425" y="563" fill="#687a8a" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Chelsea · Flatiron</text>
+        </g>
+
+        <!-- 4. 格林威治村 Greenwich Village -->
+        <g>
+          <rect x="210" y="715" width="315" height="185" rx="14" fill="#242026" stroke="#5a4b63" stroke-width="2" />
+          <text x="455" y="748" fill="#bda8c9" font-size="15" font-weight="700" text-anchor="middle">格林威治村</text>
+          <text x="455" y="766" fill="#7d6c87" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Greenwich Village</text>
+        </g>
+
+        <!-- ==================== 主要大道與街道 (棋盤意象) ==================== -->
+        <g stroke="#362f27" stroke-width="5" stroke-linecap="round">
+          <!-- 縱向大道 (Avenues) -->
+          <!-- 9th Ave -->
+          <line x1="205" y1="285" x2="205" y2="700" />
+          <!-- 7th / 8th Ave -->
+          <line x1="285" y1="275" x2="285" y2="720" />
+          <!-- 6th Ave (Avenue of the Americas) -->
+          <line x1="365" y1="275" x2="365" y2="880" />
+          <!-- 5th Ave -->
+          <line x1="455" y1="275" x2="455" y2="880" />
+          <!-- 斜切 百老匯大道 Broadway -->
+          <line x1="265" y1="275" x2="425" y2="890" stroke="#473d32" stroke-width="6" />
+
+          <!-- 橫向街道 (Streets) -->
+          <!-- W 59th St (Central Park South) -->
+          <line x1="160" y1="282" x2="640" y2="282" />
+          <!-- W 42nd St (Times Square) -->
+          <line x1="160" y1="365" x2="640" y2="365" />
+          <!-- W 34th St (MSG / Penn Station) -->
+          <line x1="160" y1="435" x2="640" y2="435" />
+          <!-- W 21st St / 23rd St -->
+          <line x1="160" y1="535" x2="640" y2="535" />
+          <!-- W 14th St -->
+          <line x1="160" y1="645" x2="640" y2="645" />
+          <!-- W 4th St (Washington Sq) -->
+          <line x1="185" y1="815" x2="590" y2="815" />
+        </g>
+
+        <!-- 街道文字標籤 -->
+        <g fill="#7a6f62" font-size="10.5" font-family="Inter, sans-serif">
+          <text x="565" y="276">59th St</text>
+          <text x="565" y="359">W 42nd St (時代廣場)</text>
+          <text x="565" y="429">W 34th St</text>
+          <text x="565" y="529">W 21st St</text>
+          <text x="565" y="639">W 14th St</text>
+          <text x="530" y="809">W 4th St</text>
+
+          <text x="205" y="692" text-anchor="middle">9th Ave</text>
+          <text x="285" y="712" text-anchor="middle">7th Ave</text>
+          <text x="365" y="895" text-anchor="middle">6th Ave</text>
+          <text x="455" y="895" text-anchor="middle">5th Ave</text>
+          <text x="332" y="495" fill="#9c8973" transform="rotate(75 332 495)">Broadway 百老匯</text>
+        </g>
+
+        <!-- 連接當天多個景點的虛線路徑層 -->
+        <g id="map-route-layer"></g>
+
+        <!-- 動態地點圖釘層 (Pins) -->
+        <g id="map-pins-layer"></g>
+
+      </g>
+    </svg>
+  </section>
+
+  <!-- ==================== JavaScript 邏輯與資料庫 ==================== -->
+  <script>
+    // 1. 曼哈頓地標座標資料庫 (對應 SVG 800x960 畫布座標)
+    const LOCATIONS = {
+      hilton: {
+        id: 'hilton',
+        name: 'Hilton New York Times Square',
+        shortName: 'Hilton 時代廣場飯店',
+        area: '中城區 · W 42nd St',
+        x: 278,
+        y: 365,
+        mapQuery: 'Hilton+New+York+Times+Square'
+      },
+      central_park: {
+        id: 'central_park',
+        name: '中央公園 Central Park',
+        shortName: '中央公園',
+        area: '上城區 · 59th St 以北',
+        x: 385,
+        y: 185,
+        mapQuery: 'Central+Park+New+York'
+      },
+      theater_district: {
+        id: 'theater_district',
+        name: '百老匯劇院區 Theater District',
+        shortName: '百老匯劇院區',
+        area: '中城區 · Broadway / W 45th St',
+        x: 312,
+        y: 338,
+        mapQuery: 'Broadway+Theater+District+New+York'
+      },
+      washington_sq: {
+        id: 'washington_sq',
+        name: '華盛頓廣場公園 Washington Square Park',
+        shortName: '華盛頓廣場公園',
+        area: '格林威治村 · 5th Ave & W 4th St',
+        x: 418,
+        y: 815,
+        mapQuery: 'Washington+Square+Park+New+York'
+      },
+      mannes: {
+        id: 'mannes',
+        name: 'Mannes School of Music | The New School',
+        shortName: 'Mannes 音樂學院',
+        area: '格林威治村 · W 13th St (5th–6th Ave)',
+        x: 398,
+        y: 672,
+        mapQuery: 'Mannes+School+of+Music+The+New+School+New+York'
+      },
+      chelsea_market: {
+        id: 'chelsea_market',
+        name: '雀兒喜市場 Chelsea Market',
+        shortName: '雀兒喜市場',
+        area: '切爾西 · 9th Ave & W 15th St',
+        x: 205,
+        y: 625,
+        mapQuery: 'Chelsea+Market+New+York'
+      },
+      msg: {
+        id: 'msg',
+        name: '麥迪遜廣場花園 Madison Square Garden',
+        shortName: '麥迪遜廣場花園 (MSG)',
+        area: '中城南側 · W 33rd St & 7th Ave',
+        x: 285,
+        y: 438,
+        mapQuery: 'Madison+Square+Garden+New+York'
+      },
+      trader_joes: {
+        id: 'trader_joes',
+        name: "Trader Joe's (675 6th Ave)",
+        shortName: "Trader Joe's 超市",
+        area: '切爾西／熨斗區交界 · 6th Ave & W 21st St',
+        x: 365,
+        y: 535,
+        mapQuery: "Trader+Joe's+675+6th+Ave+New+York"
+      }
+    };
+
+    // 2. 每日行程完整資料 (Day 0 ~ Day 5)
+    const ITINERARY_DAYS = [
+      {
+        dayIndex: 0,
+        code: 'Day 0',
+        date: '4/24 (六)',
+        title: '抵達與入住',
+        accent: '#98b865', // 抹茶綠
+        items: [
+          {
+            time: '晚間',
+            title: '抵達後叫車至飯店',
+            note: '辦理入住 Hilton New York Times Square，視時差與體力安排簡單晚餐或休息。',
+            locationId: 'hilton',
+            pinNumber: 1
+          }
+        ]
+      },
+      {
+        dayIndex: 1,
+        code: 'Day 1',
+        date: '4/25 (日)',
+        title: '中城散步、百老匯之夜',
+        accent: '#e8a855', // 暖琥珀橘
+        items: [
+          {
+            time: '上午至下午',
+            title: '走訪中央公園',
+            note: '享受春季戶外氛圍，下午回到中城休息或逛街。',
+            locationId: 'central_park',
+            pinNumber: 1
+          },
+          {
+            time: '晚間',
+            title: '百老匯音樂劇之夜',
+            note: '前往劇院區看百老匯音樂劇，散場後 3 人叫車回飯店。',
+            locationId: 'theater_district',
+            pinNumber: 2
+          }
+        ]
+      },
+      {
+        dayIndex: 2,
+        code: 'Day 2',
+        date: '4/26 (一)',
+        title: '格林威治村與 Mannes 畢業獨奏會',
+        accent: '#d97746', // 陶土橘紅
+        items: [
+          {
+            time: '上午至下午',
+            title: '格林威治村散步、喝咖啡',
+            note: '前往華盛頓廣場公園一帶散步、喝咖啡，感受街區悠閒步調。',
+            locationId: 'washington_sq',
+            pinNumber: 1
+          },
+          {
+            time: '晚間',
+            title: '參加 Mannes 畢業獨奏會',
+            note: '前往 Mannes School of Music | The New School 參加朋友的畢業獨奏會，結束後聚餐或直接叫車返回中城飯店。',
+            locationId: 'mannes',
+            pinNumber: 2
+          }
+        ]
+      },
+      {
+        dayIndex: 3,
+        code: 'Day 3',
+        date: '4/27 (二)',
+        title: '市集覓食與 NBA 季後賽彈性夜',
+        accent: '#6ba3be', // 晴空藍
+        items: [
+          {
+            time: '上午至下午',
+            title: '雀兒喜市場覓食',
+            note: '逛逛與吃午餐，順道挑一些特色點心或伴手禮。',
+            locationId: 'chelsea_market',
+            pinNumber: 1
+          },
+          {
+            time: '晚間',
+            title: 'NBA 季後賽彈性時段',
+            note: '保留彈性時段，若 4 月底剛好有 NBA 季後賽主場排在這天，可前往麥迪遜廣場花園觀賽；若無比賽則可在市區用餐或回飯店休息。',
+            locationId: 'msg',
+            pinNumber: 2
+          }
+        ]
+      },
+      {
+        dayIndex: 4,
+        code: 'Day 4',
+        date: '4/28 (三)',
+        title: 'NBA 季後賽／市區彈性日',
+        accent: '#9b82b8', // 薰衣草紫
+        items: [
+          {
+            time: '上午至下午',
+            title: '市區彈性自由活動',
+            note: '安排自由活動、補眠或零星採買，避免體力過度透支。'
+          },
+          {
+            time: '晚間',
+            title: '鎖定 NBA 季後賽主場場次',
+            note: '若實際賽程在麥迪遜廣場花園舉行，可與 Day 3 彈性對調。',
+            locationId: 'msg',
+            pinNumber: 1
+          }
+        ]
+      },
+      {
+        dayIndex: 5,
+        code: 'Day 5',
+        date: '4/29 (四)',
+        title: '退房寄行李、採買與赴機場',
+        accent: '#e8a855', // 暖琥珀橘
+        items: [
+          {
+            time: '10:00–11:00',
+            title: '辦理退房＋寄放行李',
+            note: '將大件行李打包妥當，完成退房手續並寄放在飯店行李寄存處（務必收好行李寄存憑證，隨身護照、機票與貴重物品留在身邊）。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'checkout',
+            shortcutLabel: '退房提醒頁籤 →'
+          },
+          {
+            time: '下午',
+            title: 'Trader Joe\'s 伴手禮採買時段',
+            note: '採買餅乾、堅果、零食、帆布袋等伴手禮。建議安排在「要回飯店取行李前」去逛，買完可直接帶回飯店塞進原本行李箱，不用提著大包小包走一整天。',
+            locationId: 'trader_joes',
+            pinNumber: 2,
+            shortcutTab: 'souvenirs',
+            shortcutLabel: '伴手禮攻略頁籤 →'
+          },
+          {
+            time: '18:30–19:30',
+            title: '回飯店取行李＋叫車赴機場',
+            note: '領回寄放行李，清點隨身物品與證件後，3 人叫大車前往機場銜接 4/30 凌晨航班（5/1 返抵台灣）。',
+            locationId: 'hilton',
+            pinNumber: 3
+          }
+        ]
+      }
+    ];
+
+    // 3. 互動清單預設項目
+    const DEFAULT_SOUVENIRS = [
+      { id: 's1', text: '紐約限定帆布環保袋 (Tote Bag)' },
+      { id: 's2', text: '經典調味粉 (Everything But The Bagel)' },
+      { id: 's3', text: '堅果、果乾與黑巧克力零食' },
+      { id: 's4', text: '餅乾禮盒（留意易碎包裝）' }
+    ];
+
+    const DEFAULT_CHECKOUT_ITEMS = [
+      { id: 'c1', text: '大行李箱預留空間給下午買的伴手禮' },
+      { id: 'c2', text: '護照、電子機票、錢包已放入隨身包' },
+      { id: 'c3', text: '行動電源、鋰電池已取出（不可放寄放箱/託運）' },
+      { id: 'c4', text: '妥善收好 Hilton 行李寄存憑證單' },
+      { id: 'c5', text: '18:30 前回到飯店取行李並預約大型車 (UberXL)' }
+    ];
+
+    // 4. 應用程式狀態
+    let currentTab = 'itinerary';
+    let currentDayIndex = 0;
+    let activePinKey = null; // 格式: "dayIndex-itemIndex" 或 "special-trader_joes"
+    let mapTransform = { x: 0, y: 0, scale: 1 };
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0 };
+
+    // 5. 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDaySelector();
+      selectDay(0, false);
+      renderChecklists();
+      setupMapPanZoom();
+    });
+
+    // 6. 切換主分頁 (行程 / 伴手禮攻略 / 退房與提醒)
+    function switchMainTab(tabName) {
+      currentTab = tabName;
+
+      // 更新按鈕樣式
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-accentAmber', 'text-bgBase', 'shadow-sm');
+        btn.classList.add('text-textMuted', 'hover:text-textMain', 'hover:bg-bgCardHover');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('text-textMuted', 'hover:text-textMain', 'hover:bg-bgCardHover');
+      activeBtn.classList.add('bg-accentAmber', 'text-bgBase', 'shadow-sm');
+
+      // 切換區塊顯示
+      ['itinerary', 'souvenirs', 'checkout'].forEach(name => {
+        const el = document.getElementById(`view-${name}`);
+        if (name === tabName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // 若切到伴手禮攻略，自動在地圖上標出 Trader Joe's
+      if (tabName === 'souvenirs') {
+        focusSpecialLocation('trader_joes', false);
+      } else if (tabName === 'itinerary') {
+        renderMapPinsForDay(currentDayIndex);
+      }
+    }
+
+    // 7. 手機版視圖切換 (清單 vs 地圖)
+    function setMobileView(view) {
+      const leftPanel = document.getElementById('left-panel');
+      const rightPanel = document.getElementById('right-panel');
+      const btnList = document.getElementById('mobile-btn-list');
+      const btnMap = document.getElementById('mobile-btn-map');
+
+      if (view === 'list') {
+        leftPanel.classList.remove('hidden');
+        rightPanel.classList.add('hidden');
+        rightPanel.classList.remove('flex');
+
+        btnList.classList.add('bg-accentAmber', 'text-bgBase');
+        btnList.classList.remove('text-textMuted');
+        btnMap.classList.remove('bg-accentAmber', 'text-bgBase');
+        btnMap.classList.add('text-textMuted');
+      } else {
+        leftPanel.classList.add('hidden');
+        rightPanel.classList.remove('hidden');
+        rightPanel.classList.add('flex');
+
+        btnMap.classList.add('bg-accentAmber', 'text-bgBase');
+        btnMap.classList.remove('text-textMuted');
+        btnList.classList.remove('bg-accentAmber', 'text-bgBase');
+        btnList.classList.add('text-textMuted');
+      }
+    }
+
+    // 8. 渲染天數按鈕網格
+    function renderDaySelector() {
+      const grid = document.getElementById('day-selector-grid');
+      grid.innerHTML = ITINERARY_DAYS.map((day, idx) => {
+        const isSelected = idx === currentDayIndex;
+        return `
+          <button onclick="selectDay(${idx})"
+            class="text-left p-2.5 sm:p-3 rounded-xl border transition-all duration-150 ${
+              isSelected
+                ? 'shadow-md scale-[1.01]'
+                : 'bg-bgCard border-borderWarm hover:bg-bgCardHover'
+            }"
+            style="${
+              isSelected
+                ? `background-color: ${day.accent}; border-color: ${day.accent}; color: #191612;`
+                : ''
+            }">
+            <div class="text-xs sm:text-sm font-bold leading-tight" style="${!isSelected ? `color: ${day.accent};` : ''}">
+              ${day.code}
+            </div>
+            <div class="text-[11px] sm:text-xs mt-0.5 font-medium ${isSelected ? 'text-bgBase/85' : 'text-textMuted'}">
+              ${day.date}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 9. 選擇某一天並更新左側與右側地圖
+    function selectDay(dayIndex, autoResetZoom = true) {
+      currentDayIndex = dayIndex;
+      activePinKey = null;
+      renderDaySelector();
+
+      const day = ITINERARY_DAYS[dayIndex];
+      const container = document.getElementById('day-detail-container');
+
+      const itemsHtml = day.items.map((item, itemIdx) => {
+        const loc = item.locationId ? LOCATIONS[item.locationId] : null;
+        const pinKey = `${dayIndex}-${itemIdx}`;
+
+        return `
+          <div id="card-item-${pinKey}" class="py-4 first:pt-2 last:pb-1 border-b border-dashed border-borderWarm last:border-none transition-colors rounded-xl px-2 -mx-2">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <!-- 時間欄 -->
+              <div class="sm:w-24 flex-shrink-0 text-xs font-mono font-semibold pt-0.5" style="color: ${day.accent};">
+                ${item.time}
+              </div>
+
+              <!-- 內容欄 -->
+              <div class="flex-1 space-y-2">
+                <h3 class="text-base font-bold text-textMain leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-[13.5px] text-textMuted leading-relaxed">
+                  ${item.note}
+                </p>
+
+                <!-- 地點膠囊按鈕與 Google Maps 外連 -->
+                ${loc ? `
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button onclick="focusItineraryLocation(${dayIndex}, ${itemIdx})"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border hover:brightness-110 active:scale-95"
+                      style="background-color: ${day.accent}18; border-color: ${day.accent}80; color: ${day.accent};">
+                      <span>📍 ${item.pinNumber}. ${loc.shortName}</span>
+                    </button>
+                    <a href="https://www.google.com/maps/search/?api=1&query=${loc.mapQuery}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs text-textMuted hover:text-textMain hover:bg-bgCardHover transition">
+                      <span>地圖 ↗</span>
+                    </a>
+                  </div>
+                ` : ''}
+
+                <!-- 跨頁籤捷徑按鈕 (如伴手禮攻略、退房提醒) -->
+                ${item.shortcutTab ? `
+                  <div class="pt-0.5">
+                    <button onclick="switchMainTab('${item.shortcutTab}')"
+                      class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border border-dashed transition hover:bg-bgCardHover"
+                      style="border-color: ${day.accent}70; color: ${day.accent};">
+                      <span>${item.shortcutLabel}</span>
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-wrap items-center gap-2.5 pb-3.5 mb-2 border-b border-borderWarm">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-bgBase" style="background-color: ${day.accent};">
+              ${day.code}
+            </span>
+            <span class="text-base sm:text-lg font-bold text-textMain">
+              ${day.date}
+            </span>
+            <span class="text-xs sm:text-sm text-textMuted font-medium">
+              ${day.title}
+            </span>
+          </div>
+          <div>
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+
+      // 底部下一天按鈕
+      const footer = document.getElementById('next-day-footer');
+      if (dayIndex < ITINERARY_DAYS.length - 1) {
+        const nextDay = ITINERARY_DAYS[dayIndex + 1];
+        footer.innerHTML = `
+          <button onclick="selectDay(${dayIndex + 1})"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-dashed transition hover:bg-bgCard"
+            style="border-color: ${nextDay.accent}80; color: ${nextDay.accent};">
+            <span>${nextDay.code} ${nextDay.date} →</span>
+          </button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button onclick="switchMainTab('checkout')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-dashed border-accentSky/70 text-accentSky hover:bg-bgCard transition">
+            <span>查看 4/29 退房與行李提醒 →</span>
+          </button>
+        `;
+      }
+
+      // 更新右側地圖圖釘
+      renderMapPinsForDay(dayIndex);
+      if (autoResetZoom) {
+        resetMapView();
+      }
+    }
+
+    // 10. 在地圖上渲染指定天數的圖釘
+    function renderMapPinsForDay(dayIndex) {
+      const day = ITINERARY_DAYS[dayIndex];
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const routeLayer = document.getElementById('map-route-layer');
+
+      // 更新地圖頂部狀態膠囊
+      document.getElementById('map-badge-dot').style.backgroundColor = day.accent;
+      document.getElementById('map-badge-text').textContent = `${day.code} (${day.date}) · ${day.title}`;
+
+      const locItems = day.items
+        .map((item, idx) => ({ ...item, itemIdx: idx, loc: item.locationId ? LOCATIONS[item.locationId] : null }))
+        .filter(x => x.loc !== null);
+
+      // 繪製當天景點間的虛線連接
+      if (locItems.length > 1) {
+        const points = locItems.map(x => `${x.loc.x},${x.loc.y}`).join(' ');
+        routeLayer.innerHTML = `
+          <polyline points="${points}" fill="none" stroke="${day.accent}" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.55" />
+        `;
+      } else {
+        routeLayer.innerHTML = '';
+      }
+
+      // 繪製圖釘 (若同一天有兩個相同地點如 Day 5 的 Hilton，微微錯開顯示 1 & 3)
+      const coordCount = {};
+      pinsLayer.innerHTML = locItems.map(item => {
+        const key = `${dayIndex}-${item.itemIdx}`;
+        const coordKey = `${item.loc.x},${item.loc.y}`;
+        const offsetIndex = coordCount[coordKey] || 0;
+        coordCount[coordKey] = offsetIndex + 1;
+
+        const px = item.loc.x + (offsetIndex * 26);
+        const py = item.loc.y - (offsetIndex * 10);
+        const isActive = activePinKey === key;
+
+        return createPinSvg(key, px, py, item.pinNumber, item.loc.shortName, day.accent, isActive, () => {
+          focusItineraryLocation(dayIndex, item.itemIdx, false);
+        });
+      }).join('');
+    }
+
+    // 11. 產生 SVG 水滴形圖釘元件
+    function createPinSvg(key, x, y, label, title, color, isActive) {
+      return `
+        <g class="pin-group ${isActive ? 'is-active' : ''}" transform="translate(${x}, ${y})" onclick="handleMapPinClick('${key}')">
+          ${isActive ? `<circle cx="0" cy="-22" r="22" fill="${color}" class="pin-halo" />` : ''}
+          <circle cx="0" cy="-22" r="${isActive ? 22 : 16}" fill="${color}" opacity="${isActive ? '0.28' : '0.14'}" />
+          <!-- 水滴圖釘本體 -->
+          <path d="M 0,0 C -11,-14 -16,-21 -16,-29 A 16,16 0 1,1 16,-29 C 16,-21 11,-14 0,0 Z"
+            fill="${color}" stroke="#191612" stroke-width="2.5" />
+          <!-- 編號文字 -->
+          <text x="0" y="-24" fill="#191612" font-size="13" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">
+            ${label}
+          </text>
+          <!-- 地標小標籤 -->
+          <g transform="translate(0, 16)">
+            <rect x="-58" y="-11" width="116" height="20" rx="6" fill="#231f1a" stroke="${isActive ? color : '#383129'}" stroke-width="1.5" opacity="0.95" />
+            <text x="0" y="3" fill="#f2ebe1" font-size="10.5" font-weight="600" text-anchor="middle">
+              ${title}
+            </text>
+          </g>
+        </g>
+      `;
+    }
+
+    // 12. 點擊左側行程地點 -> 聚焦地圖並高亮
+    function focusItineraryLocation(dayIndex, itemIdx, switchToMapOnMobile = true) {
+      const day = ITINERARY_DAYS[dayIndex];
+      const item = day.items[itemIdx];
+      if (!item || !item.locationId) return;
+
+      const loc = LOCATIONS[item.locationId];
+      activePinKey = `${dayIndex}-${itemIdx}`;
+
+      // 高亮左側卡片
+      document.querySelectorAll('[id^="card-item-"]').forEach(el => {
+        el.classList.remove('bg-bgCardHover/80');
+      });
+      const cardEl = document.getElementById(`card-item-${activePinKey}`);
+      if (cardEl) {
+        cardEl.classList.add('bg-bgCardHover/80');
+      }
+
+      // 手機版自動切換到地圖視角方便查看
+      if (switchToMapOnMobile && window.innerWidth < 1024) {
+        setMobileView('map');
+      }
+
+      renderMapPinsForDay(dayIndex);
+      panAndZoomTo(loc.x, loc.y, 1.45);
+    }
+
+    // 13. 在伴手禮分頁點擊「在示意圖標出位置」
+    function focusSpecialLocation(locationId, switchToMapOnMobile = true) {
+      const loc = LOCATIONS[locationId];
+      if (!loc) return;
+
+      activePinKey = `special-${locationId}`;
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const routeLayer = document.getElementById('map-route-layer');
+      routeLayer.innerHTML = '';
+
+      document.getElementById('map-badge-dot').style.backgroundColor = '#d97746';
+      document.getElementById('map-badge-text').textContent = `伴手禮採買點 · ${loc.shortName}`;
+
+      pinsLayer.innerHTML = createPinSvg(activePinKey, loc.x, loc.y, '★', loc.shortName, '#d97746', true);
+
+      if (switchToMapOnMobile && window.innerWidth < 1024) {
+        setMobileView('map');
+      }
+      panAndZoomTo(loc.x, loc.y, 1.5);
+    }
+
+    // 14. 點擊右側地圖圖釘 -> 高亮並捲動左側對應卡片
+    function handleMapPinClick(key) {
+      activePinKey = key;
+      if (key.startsWith('special-')) return;
+
+      const [dayIdxStr, itemIdxStr] = key.split('-');
+      const dayIdx = parseInt(dayIdxStr, 10);
+      const itemIdx = parseInt(itemIdxStr, 10);
+
+      renderMapPinsForDay(dayIdx);
+
+      // 若在手機版切回清單看詳情
+      if (window.innerWidth < 1024) {
+        setMobileView('list');
+      }
+
+      const cardEl = document.getElementById(`card-item-${key}`);
+      if (cardEl) {
+        document.querySelectorAll('[id^="card-item-"]').forEach(el => el.classList.remove('bg-bgCardHover/80'));
+        cardEl.classList.add('bg-bgCardHover/80');
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // 15. 地圖縮放與平移控制
+    function updateMapTransform() {
+      const viewport = document.getElementById('map-viewport');
+      viewport.setAttribute('transform', `translate(${mapTransform.x}, ${mapTransform.y}) scale(${mapTransform.scale})`);
+    }
+
+    function zoomMap(delta) {
+      const nextScale = Math.min(2.4, Math.max(0.75, mapTransform.scale + delta));
+      // 以畫布中心 (400, 480) 為基準縮放
+      const cx = 400;
+      const cy = 480;
+      mapTransform.x = cx - ((cx - mapTransform.x) * (nextScale / mapTransform.scale));
+      mapTransform.y = cy - ((cy - mapTransform.y) * (nextScale / mapTransform.scale));
+      mapTransform.scale = nextScale;
+      updateMapTransform();
+    }
+
+    function panAndZoomTo(targetX, targetY, targetScale = 1.45) {
+      mapTransform.scale = targetScale;
+      mapTransform.x = 400 - targetX * targetScale;
+      mapTransform.y = 480 - targetY * targetScale;
+      updateMapTransform();
+    }
+
+    function resetMapView() {
+      mapTransform = { x: 0, y: 0, scale: 1 };
+      updateMapTransform();
+    }
+
+    function setupMapPanZoom() {
+      const svg = document.getElementById('map-canvas');
+
+      svg.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.pin-group')) return;
+        isDragging = true;
+        dragStart = { x: e.clientX - mapTransform.x, y: e.clientY - mapTransform.y };
+        svg.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        mapTransform.x = e.clientX - dragStart.x;
+        mapTransform.y = e.clientY - dragStart.y;
+        updateMapTransform();
+      });
+
+      svg.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        svg.releasePointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.15 : -0.15;
+        zoomMap(delta);
+      }, { passive: false });
+    }
+
+    // 16. 伴手禮與退房檢查表 (支援 localStorage 記憶勾選狀態)
+    function renderChecklists() {
+      const savedState = JSON.parse(localStorage.getItem('nyc_pocket_map_checks') || '{}');
+
+      const renderList = (containerId, items) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map(item => {
+          const checked = !!savedState[item.id];
+          return `
+            <label class="flex items-center gap-3 p-2.5 rounded-xl bg-bgBase/70 hover:bg-bgBase border border-borderWarm/70 cursor-pointer transition select-none">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}', this.checked)"
+                class="w-4 h-4 rounded accent-[#e8a855] cursor-pointer" />
+              <span class="text-xs sm:text-sm ${checked ? 'line-through text-textMuted' : 'text-textMain'}">
+                ${item.text}
+              </span>
+            </label>
+          `;
+        }).join('');
+      };
+
+      renderList('souvenir-checklist', DEFAULT_SOUVENIRS);
+      renderList('checkout-checklist', DEFAULT_CHECKOUT_ITEMS);
+    }
+
+    function toggleCheckItem(id, isChecked) {
+      const savedState = JSON.parse(localStorage.getItem('nyc_pocket_map_checks') || '{}');
+      savedState[id] = isChecked;
+      localStorage.setItem('nyc_pocket_map_checks', JSON.stringify(savedState));
+      renderChecklists();
+    }
+  </script>
+</body>
+</html>
