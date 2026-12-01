@@ -849,7 +849,7 @@
             title: '好吃晚餐與飯後散步',
             note: '1. 晚餐時間。<br>2. 繼續逛第五大道還想逛的店，或是時代廣場走走',
             locationId: 'hilton',
-            pinNumber: 4
+            pinNumber: 1
           }
         ]
       },
@@ -1007,6 +1007,7 @@
     // 6. 切換主分頁 (藝廊極簡底線分頁樣式)
     function switchMainTab(tabName) {
       currentTab = tabName;
+      document.getElementById('left-panel').scrollTop = 0;
 
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
         btn.classList.remove('border-accentAmber', 'text-textMain');
