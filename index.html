@@ -906,9 +906,9 @@
             shortcutLabel: '查看步行美食清單 →'
           },
           {
-            time: '12:00–16:00',
-            title: '蘇豪區逛街 ＆ 指定下午歇腳',
-            note: '1. SoHo區逛逛。<br>2. coffee break：往北走到格林威治村的 Tartinery Café - Bar（233 Thompson St）坐下喝咖啡、吃點心。<br>3. 天氣好可外帶走幾步到旁邊的華盛頓廣場公園坐著吃喝。',
+            time: '12:00–17:30',
+            title: 'SoHo區逛街',
+            note: '1. SoHo區逛逛。<br>2. coffee break：Tartinery Café - Bar。天氣好可外帶走幾步到旁邊的華盛頓廣場公園坐著吃喝。',
             locations: [
               { locationId: 'soho', pinNumber: 2 },
               { locationId: 'tartinery', pinNumber: 3 },
@@ -918,25 +918,25 @@
             shortcutLabel: '查看SOHO區咖啡廳選擇→'
           },
           {
-            time: '16:00–18:15',
-            title: '慢步往北移動 ＆ 指定晚餐（Da Andrea）',
-            note: '1. 從公園一帶往北散步（路程約 10 分鐘），16:30–17:00 左右入座 Da Andrea Greenwich Village（35 W 13th St）提前吃晚餐。<br>2. 就在西 13 街上，與 Mannes 音樂學院幾乎在同一個街區（步行僅約 1～2 分鐘），手工義大利麵與家常菜適合 3 位女生分食，吃完完全不用趕路就能從容入場。',
+            time: '17:30–18:30',
+            title: '晚餐時間（Da Andrea）',
+            note: '1. 晚餐時間(Da Andrea Greenwich Village)（35 W 13th St）提前吃晚餐。<br>2. 吃飽前往音樂會場地。',
             locationId: 'da_andrea',
             pinNumber: 5,
             shortcutTab: 'food',
-            shortcutLabel: '查看晚餐 / 會後聚餐 Plan B →'
+            shortcutLabel: 'SOHO區美食清單 →'
           },
           {
             time: '18:30–21:30',
-            title: 'Mannes 畢業獨奏會時段（預留）',
+            title: 'Mannes 畢業獨奏會',
             note: '參加朋友在 Mannes School of Music | The New School 的畢業獨奏會（待朋友確認正式時間後再微調進場時間）。',
             locationId: 'mannes',
             pinNumber: 6
           },
           {
-            time: '21:30 之後',
+            time: '21:30-',
             title: '會後小聚或 3 人叫車回中城',
-            note: '獨奏會結束後，視體力與時間留在附近小聚（若要吃宵夜可參考美食頁籤營業至 24:00 的 OLIO E PIÙ / Boucherie），或直接 3 人叫車返回 Hilton New York Times Square。',
+            note: '獨奏會結束後，視體力與時間留在附近小聚(OLIO E PIÙ / Boucherie），或直接 3 人叫車返回 Hilton New York Times Square。',
             locationId: 'hilton',
             pinNumber: 7,
             shortcutTab: 'food',
@@ -1158,7 +1158,7 @@
 
                 <!-- 直接連結 Google Maps 的地點膠囊與跨頁籤捷徑 -->
                 ${(locList.length > 0 || shortcutList.length > 0) ? `
-                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div class="flex flex-col items-center gap-2 pt-0.5">
                     ${locList.map(({ loc, pinNumber }) => `
                       <a href="https://www.google.com/maps/search/?api=1&query=${loc.mapQuery}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border hover:brightness-110 active:scale-95"
