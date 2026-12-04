@@ -1158,7 +1158,7 @@
 
                 <!-- 直接連結 Google Maps 的地點膠囊與跨頁籤捷徑 -->
                 ${(locList.length > 0 || shortcutList.length > 0) ? `
-                  <div class="flex flex-col items-center gap-2 pt-0.5">
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
                     ${locList.map(({ loc, pinNumber }) => `
                       <a href="https://www.google.com/maps/search/?api=1&query=${loc.mapQuery}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border hover:brightness-110 active:scale-95"
