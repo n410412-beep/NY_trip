@@ -8,7 +8,1665 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紐約紐約 | NEW YORK · MANHATTAN FIELD NOTES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"DM Sans"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"DM Sans"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bgBase: '#121315',        /* MoMA 曜石炭黑主背景 */
+            bgCard: '#1A1C1F',        /* 深石墨灰卡片底色 */
+            bgCardHover: '#222529',   /* 滑鼠移過時的深灰微亮 */
+            borderWarm: '#2B2E33',    /* 1px 藝廊霧灰細框線 */
+            textMain: '#F3F4F6',      /* 柔和亮白主文字 */
+            textMuted: '#9CA3AF',     /* 霧灰次要文字 */
+            accentAmber: '#8DA897',   /* 主強調色：莫蘭迪鼠尾草綠 */
+            accentSage: '#8DA897',    /* 次強調色：霧面鼠尾草綠 */
+            accentTerra: '#C8A986',   /* 採買強調色：香檳砂岩金 */
+            accentSky: '#7BA4C7',     /* 提醒強調色：莫蘭迪霧冰藍 */
+            accentLavender: '#A799B7',/* 彈性日強調色：霧感薰衣草 */
+            accentCoral: '#C48B78',   /* 美食強調色：莫蘭迪陶土粉 */
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+      background-color: #121315;
+      color: #F3F4F6;
+      overflow-x: hidden;
+      letter-spacing: 0.01em;
+    }
+    /* 極簡細捲軸 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121315;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2B2E33;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #40454D;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgBase text-textMain antialiased selection:bg-accentAmber/30 selection:text-textMain">
+
+  <!-- 置中單欄藝廊容器 -->
+  <div class="max-w-3xl mx-auto min-h-screen flex flex-col">
+
+    <!-- 頂部標題與導覽列 (吸頂固定) -->
+    <div class="sticky top-0 z-30 bg-bgBase/95 backdrop-blur-md border-b border-borderWarm">
+      <header class="px-5 sm:px-8 pt-5 sm:pt-7 pb-3">
+        <p class="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] text-textMuted uppercase mb-1">
+          NEW YORK · MANHATTAN · MAY 15 – 20, 2026
+        </p>
+        <h1 class="text-xl sm:text-[28px] font-medium tracking-tight text-textMain">
+          紐約紐約
+        </h1>
+      </header>
+
+      <!-- 主功能頁籤 (4 個藝廊極簡底線分頁) -->
+      <nav class="px-5 sm:px-8 pt-1 overflow-x-auto">
+        <div class="flex gap-6 whitespace-nowrap">
+          <button onclick="switchMainTab('itinerary')" id="tab-btn-itinerary"
+            class="main-tab-btn pb-3 border-b-2 border-accentAmber text-textMain text-xs sm:text-sm font-medium transition-all">
+            行程導覽
+          </button>
+          <button onclick="switchMainTab('food')" id="tab-btn-food"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            美食與外送
+          </button>
+          <button onclick="switchMainTab('souvenirs')" id="tab-btn-souvenirs"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            採買與咖啡
+          </button>
+          <button onclick="switchMainTab('checkout')" id="tab-btn-checkout"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            退房與提醒
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 內容容器 -->
+    <main class="px-5 sm:px-8 py-6 flex-1 space-y-6 pb-16">
+
+      <!-- ==================== 頁籤 1：行程導覽 ==================== -->
+      <section id="view-itinerary" class="space-y-5">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
+        </p>
+
+        <!-- 天數選擇按鈕網格 (Day 0 ~ Day 5) -->
+        <div id="day-selector-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 當天行程詳情卡片 -->
+        <div id="day-detail-container" class="space-y-4">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 底部快速切換下一天按鈕 -->
+        <div id="next-day-footer" class="pt-1 flex justify-end">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- ==================== 頁籤 2：美食與外送 (全區統一雙欄卡片風格) ==================== -->
+      <section id="view-food" class="hidden space-y-5">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
+        </p>
+
+        <!-- 區塊 A：宵夜與外送清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-borderWarm pb-3">
+            <div>
+              <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">DELIVERY & LATE NIGHT</span>
+              <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">深夜外送與宵夜精選</h2>
+              <p class="text-xs text-textMuted mt-1">適合抵達當晚或看完劇、球賽後叫回飯店享用：</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hilton+New+York+Times+Square" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full text-xs font-medium bg-accentSage/15 text-accentSage border border-accentSage/40 hover:brightness-110 transition">
+              📍 Hilton 飯店地圖 ↗
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 1. Los Tacos No. 1 -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Los+Tacos+No.+1+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Los Tacos No. 1（Times Sq） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">至 24:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                紐約客公認必吃塔可餅，現壓玉米餅配炭烤牛肉（Carne Asada）或仙人掌，清爽不油膩。
+              </p>
+              <p class="text-xs text-accentTerra leading-relaxed">
+                💡 建議：機場搭車往市區時先下單，約 23:00 送到飯店。
+              </p>
+            </a>
+
+            <!-- 2. Shake Shack -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Shake+Shack+Theater+District+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Shake Shack（Theater Dist.） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">至 02:30</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                紐約國民漢堡名店，多汁牛肉堡（ShackBurger）、波浪薯條配奶昔，開到凌晨兩點半不趕時間。
+              </p>
+            </a>
+
+            <!-- 3. BCD Tofu House -->
+            <a href="https://www.google.com/maps/search/?api=1&query=BCD+Tofu+House+Koreatown+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">BCD Tofu House（北倉洞） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">24 小時</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                位於 32 街韓國城（離飯店車程約 5–8 分鐘），下飛機後喝熱辣豆腐湯最暖胃。
+              </p>
+              <p class="text-xs text-textMain/90 leading-relaxed">
+                🥢 3 人點法：兩鍋海鮮／牛肉豆腐煲＋海鮮煎餅或烤牛小排。
+              </p>
+            </a>
+
+            <!-- 4. Dim Sum Palace -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Dim+Sum+Palace+W+46th+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Dim Sum Palace（點心皇宮） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">至 01:30</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                46 街分店，時代廣場周邊穩健港式點心與粵菜館，清淡好分食、對亞洲胃友善。
+              </p>
+              <p class="text-xs text-textMain/90 leading-relaxed">
+                🥢 3 人點法：蝦餃、燒賣、叉燒包、皮蛋瘦肉粥或乾炒牛河。
+              </p>
+            </a>
+
+            <!-- 5. Kyuramen -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Kyuramen+W+46th+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Kyuramen（九湯屋拉麵） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">至 01:30</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                46 街分店，豚骨拉麵、煎餃與唐揚雞，外送湯麵分開包裝、送到飯店仍保有口感。
+              </p>
+            </a>
+
+            <!-- 6. Empanada Mama -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Empanada+Mama+Hells+Kitchen+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Empanada Mama（地獄廚房） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">24 小時</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                知名南美酥皮餡餅（起司牛肉、辣雞肉、菠菜起司），手掌大小免餐具，一人約點 2 顆。
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <!-- 區塊 B：住宿附近走路 1–10 分鐘生活圈 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentSky uppercase">WALKING DISTANCE · 1–10 MINS</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">Hilton 飯店步行 1–10 分鐘生活圈</h2>
+            <p class="text-xs text-textMuted mt-1">日常買咖啡、早午餐貝果、日用品與快速正餐的步行清單：</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 子分類 1 -->
+            <div class="text-xs font-medium text-accentTerra pt-0.5">☕ 咖啡廳與量販百貨</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bluestone+Lane+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Bluestone Lane 咖啡 ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">走路 1 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">飯店樓下旁澳式精品咖啡，早上出門前順手買拿鐵最方便。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Target+Times+Square+42nd+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Target 量販百貨 ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">走路 4 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">42 街上大型超市量販，購買瓶裝水、零食、日用品或臨時補給。</p>
+              </a>
+            </div>
+
+            <!-- 子分類 2 -->
+            <div class="text-xs font-medium text-accentCoral pt-2">🥯 早午餐貝果與麵包店（Day 1 推薦）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bagel+to+Sandwich+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Bagel to Sandwich ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">走路 4 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">離飯店最近的美式貝果三明治店，外帶回房配咖啡很快速。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Angelina+Bakery+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Angelina Bakery ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">走路 4 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">人氣義式烘焙坊，可頌、布里歐與甜鹹點心選擇豐富。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Liberty+Bagels+Midtown+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Liberty Bagels Midtown ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 9 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">紐約排隊名店，手作貝果搭配各式口味抹醬份量十足。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Best+Bagel+and+Coffee+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Best Bagel & Coffee ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 10 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">35 街高評價老牌貝果店，經典燻鮭魚奶油起司口味受歡迎。</p>
+              </a>
+            </div>
+
+            <!-- 子分類 3 -->
+            <div class="text-xs font-medium text-accentLavender pt-2">🍕 步行速食與正餐</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Joe's+Pizza+Broadway+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Joe's Pizza Broadway ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 5 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">紐約經典薄片披薩名店，可單片點餐當點心或宵夜。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Shake+Shack+Theater+District+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Shake Shack ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 5 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">劇院區分店，步行 5 分鐘即達，內用或外帶都方便。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Los+Tacos+No.+1+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Los Tacos No. 1 ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 6 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">時代廣場店，現場立食區翻桌快，適合 Day 5 中午輕鬆吃。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Kyuramen+W+46th+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Kyuramen 九湯屋 ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 8 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">46 街日式拉麵與蜂巢卡座餐廳，想喝熱湯時的步行選擇。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=7th+Street+Burger+Midtown+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">7th Street Burger ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 8 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">美式煎壓漢堡專門店（僅售牛肉漢堡或素食漢堡）。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Dim+Sum+Palace+W+46th+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Dim Sum Palace 點心皇宮 ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">走路 9 分鐘</span>
+                </div>
+                <p class="text-xs text-textMuted">46 街粵菜與港式飲茶，步行 10 分鐘內可吃到熱炒與粥品。</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 C：百老匯、時代廣場附近美食清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentSky uppercase">BETWEEN HILTON & BROADWAY</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">Hilton 飯店與百老匯生活圈</h2>
+            <p class="text-xs text-textMuted mt-1">適合 Day 1 看完音樂劇前後，在劇院區與時代廣場周邊聚餐：</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 子分類 1：義式料理 -->
+            <div class="text-xs font-medium text-accentLavender pt-0.5">🍝 義式料理</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Carmine's+44th+Street+NYC" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Carmine's - 44th Street ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">南義家常</span>
+                </div>
+                <p class="text-xs text-textMuted">劇院區經典大份量分享盤，肉丸義大利麵與提拉米蘇適合多人分食。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Tony's+Di+Napoli+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Tony's Di Napoli ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">南義家常</span>
+                </div>
+                <p class="text-xs text-textMuted">時代廣場老牌南義分享式餐廳，份量澎湃、氣氛熱鬧。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=La+Pecora+Bianca+Theater+District+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">La Pecora Bianca Theater District ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">現代義式餐酒館</span>
+                </div>
+                <p class="text-xs text-textMuted">明亮時髦的現代義式餐酒館，手工義大利麵與開胃菜精緻好拍，女生接受度高。</p>
+              </a>
+            </div>
+            
+            <!-- 子分類 2：美式餐廳 -->
+            <div class="text-xs font-medium text-accentTerra pt-2">🌭 美式餐廳</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Ellen's+Stardust+Diner+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Ellen's Stardust Diner ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">復古美式</span>
+                </div>
+                <p class="text-xs text-textMuted">百老匯歌手服務生現場獻唱餐廳（不接受訂位，需現場排隊）。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Joe+Allen+Restaurant+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Joe Allen ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">劇院小酒館</span>
+                </div>
+                <p class="text-xs text-textMuted">46 街「餐廳街」經典百老匯劇院小酒館，氛圍溫馨道地。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Glass+House+Tavern+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Glass House Tavern ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">新美式料理</span>
+                </div>
+                <p class="text-xs text-textMuted">47 街現代美式餐館，提供排餐、海鮮與劇前／劇後晚餐套餐。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Gallaghers+Steakhouse+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Gallagher’s Steakhouse ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">經典牛排館</span>
+                </div>
+                <p class="text-xs text-textMuted">52 街百年乾式熟成牛排老店，門口可直接看到壯觀的熟成肉櫃。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Junior's+Restaurant+and+Bakery+Times+Square+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Junior's Restaurant & Bakery ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/20 text-accentCoral whitespace-nowrap">Day 1 晚餐預定</span>
+                </div>
+                <p class="text-xs text-textMuted">45 街美式熟食與正餐，餐後必點全紐約最經典的原味紐約起司蛋糕。</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 D：Day 2 格林威治村／西村晚餐與會後聚餐 Plan B -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">DAY 2 · GREENWICH & WEST VILLAGE</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">Mannes 步行圈（25 分鐘內）晚餐 / 會後聚餐 Plan B</h2>
+            <p class="text-xs text-textMuted mt-1">
+              若 Da Andrea 客滿、想換口味，或 21:30 獨奏會結束後才要與朋友聚餐，可改選以下幾間：
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Da Andrea (首選，全寬突顯) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Da+Andrea+Greenwich+Village+35+W+13th+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-accentCoral/45 space-y-1.5 transition block sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">★ 指定首選：Da Andrea Greenwich Village（35 W 13th St） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/20 text-accentCoral whitespace-nowrap">步行 1–2 分鐘</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                與 Mannes 音樂學院幾乎在同一個街區，手工義大利麵與家常菜適合 3 位女生分食，17:30 入座吃完可從容入場。
+              </p>
+            </a>
+
+            <!-- OLIO E PIÙ -->
+            <a href="https://www.google.com/maps/search/?api=1&query=OLIO+E+PIU+Greenwich+Ave+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">OLIO E PIÙ ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">週一至 24:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                Greenwich Ave（步行約 10 分鐘）｜披薩與義大利麵選擇多、氣氛熱鬧，適合 21:30 會後聚餐。
+              </p>
+            </a>
+
+            <!-- Boucherie West Village -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Boucherie+West+Village+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Boucherie West Village ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">週一至 24:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                7 大道南側（步行約 15 分鐘）｜法式餐酒館與牛排，開到午夜，適合會前大餐或會後慶祝。
+              </p>
+            </a>
+
+            <!-- Rosemary's West Village -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Rosemary's+West+Village+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Rosemary's West Village ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">週一至 22:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                Greenwich Ave（步行約 10 分鐘）｜人氣義式餐館，適合排在獨奏會前用餐。
+              </p>
+            </a>
+
+            <!-- L'Artusi -->
+            <a href="https://www.google.com/maps/search/?api=1&query=L'Artusi+W+10th+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">L'Artusi ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">17:00–23:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                西 10 街（步行約 15 分鐘）｜精緻義式小菜與麵食，17:00 開門剛好接會前晚餐。
+              </p>
+            </a>
+
+            <!-- Soothr -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Soothr+E+13th+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Soothr（東 13 街） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">17:00–22:00</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                距 Mannes 步行約 20～25 分鐘｜高人氣泰式湯麵與熱食，想換亞洲口味時的首選。
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <!-- 區塊 E：Day 3 下城華爾街 ＆ 切爾西周邊餐廳推薦 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentSky uppercase">DAY 3 · WALL ST & CHELSEA DINING</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">下城華爾街 ＆ 切爾西周邊餐廳推薦</h2>
+            <p class="text-xs text-textMuted mt-1">
+              適合走完銅牛搭船前後，或下午逛完 Trader Joe's 採買後順路用餐：
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 下城華爾街一帶 -->
+            <div class="text-xs font-medium text-accentSky pt-0.5">⚓ 下城華爾街／渡輪碼頭一帶</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bueno+Restaurant+%26+Bar+Broad+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Bueno Restaurant & Bar ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.7 · 至 24:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Broad St｜每日 11:30 起營業｜正餐與飲品，走完銅牛或搭船後吃頓午晚餐。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Lucky+Tiger+Pearl+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Lucky Tiger ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.7 · $30–80</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Pearl St｜12:00–24:00｜亞洲 Fusion 菜餐廳，距渡輪碼頭與華爾街不遠。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=La+Marchande+88+Wall+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">La Marchande ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">★ 4.3 · $100</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Wall St 88 號｜12:00–14:30 / 17:00–22:00｜精緻質感法式正餐（留意午休）。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Industry+Kitchen+South+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Industry Kitchen ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">★ 4.3 · $30–70</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">South St 河岸｜12:00–22:00｜美式披薩與主菜，可賞港灣河景、適合多人共享。</p>
+              </a>
+            </div>
+
+            <!-- 切爾西／Flatiron 一帶 -->
+            <div class="text-xs font-medium text-accentTerra pt-2">🛍️ 切爾西（Chelsea）／Flatiron 採買動線</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Da+Andrea+Chelsea+8th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Da Andrea Chelsea ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.8 · $50–100</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 8 大道｜11:30–22:00｜義大利麵與肉類料理穩健，適合 3 人分享。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Lulla+NYC+W+24th+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Lulla NYC ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.8 · $20–70</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西西 24 街｜07:00–23:00｜義式餐廳，靠近中城南側交界、營業時間彈性。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Jack's+Wife+Freda+Chelsea+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Jack's Wife Freda ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">★ 4.5 · $20–70</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 8 大道南側｜08:30–22:00｜地中海融合美式料理，氣氛活潑適合女生聚餐。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Cookshop+10th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Cookshop ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">★ 4.5 · $20–30</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">西 10 街近高線公園｜12:00–15:30 / 16:30–22:00｜當季食材美式料理。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Hole+In+The+Wall+Flatiron+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Hole In The Wall - Flatiron ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.8 · $20–30</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">西 24 街近 Flatiron｜08:00–20:15｜提供早午餐、義大利麵與肉類料理，適合午後或傍晚較早用餐。</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 F：Day 4 雀兒喜市場 ＆ 麥迪遜廣場花園周邊餐廳推薦 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentLavender uppercase">DAY 4 · CHELSEA MARKET & MSG DINING</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">雀兒喜市場 ＆ 麥迪遜廣場花園（NBA 看球）周邊餐廳</h2>
+            <p class="text-xs text-textMuted mt-1">
+              適合 Day 4 切爾西逛街午餐，或傍晚前往麥迪遜廣場花園觀賞 NBA 季後賽前後用餐：
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 子分類 1：雀兒喜市場周邊 -->
+            <div class="text-xs font-medium text-accentTerra pt-0.5">🍽️ 雀兒喜市場周邊正餐（午晚餐皆宜）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Da+Andrea+Chelsea+8th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Da Andrea Chelsea ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.8 · $50–100</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 8 大道｜11:30–22:00｜義式餐點適合 3 人分享，午晚餐都能銜接。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Shukette+9th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Shukette ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.8 · 17:00–23:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 9 大道｜主打烤肉串與海鮮中東料理，氣氛熱鬧、適合回飯店放行李後前往。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Marsanne+8th+Ave+Chelsea+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Marsanne ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.9 · $50–100</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 8 大道｜11:30–22:00｜高評價質感餐廳，中午到晚間皆可彈性安排。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Markette+7th+Ave+Chelsea+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Markette ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">17:00–22:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">切爾西 7 大道｜介於切爾西與 MSG 之間，17:00 開門剛好接看球前晚餐。</p>
+              </a>
+            </div>
+
+            <!-- 子分類 2：麥迪遜廣場花園（MSG）周邊 -->
+            <div class="text-xs font-medium text-accentLavender pt-2">🏀 麥迪遜廣場花園（MSG）周邊（賽前晚餐／賽後宵夜）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bourbon+and+Branch+W+33rd+St+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Bourbon and Branch ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">★ 4.4 · 至 01:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">西 33 街緊鄰 MSG｜酒吧扒房，看球前快速吃東西或散場後小酌很方便。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Mustang+Harry's+7th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Mustang Harry's ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">★ 4.4 · 至 03:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">7 大道近 MSG｜場館旁經典美式餐酒館，氣氛熱鬧、營業至凌晨三點。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=The+Landing+Pennsylvania+Plaza+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">The Landing ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">★ 4.6 · 平日至 20:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Pennsylvania Plaza 旁｜美式餐廳，平日看晚場球賽建議 18:00 左右先用餐。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=The+Smith+1150+Broadway+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">The Smith（1150 Broadway） ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">★ 4.4 · 至 23:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">百老匯 1150 號｜美式餐點份量實在、座位舒適，看球前或賽後聚餐都合適。</p>
+              </a>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Pennsylvania+Plaza+New+York" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Avenida ↗</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">★ 4.5 · 每日 11:00–02:00</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Pennsylvania Plaza 近 MSG｜墨西哥餐廳，每日營業至凌晨兩點，看球前後或宵夜皆很彈性。</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 頁籤 3：採買與咖啡 ==================== -->
+      <section id="view-souvenirs" class="hidden space-y-4">
+        
+        <!-- 第五大道與各區逛街／咖啡清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-2.5">
+            <span class="text-[11px] font-medium tracking-wider text-accentSky uppercase">SHOPPING & CAFES</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">第五大道逛街與各區咖啡廳清單</h2>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-accentTerra">🛍️ 第五大道旗艦店（點擊直接開啟 Google Maps）</span>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-0.5">
+                <a href="https://www.google.com/maps/search/?api=1&query=Bergdorf+Goodman+Fifth+Avenue+New+York" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm text-xs text-textMain transition">
+                  Bergdorf Goodman ↗
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Nike+House+of+Innovation+NYC" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm text-xs text-textMain transition">
+                  Nike House of Innovation NYC ↗
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=The+LEGO+Store+Fifth+Avenue+New+York" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm text-xs text-textMain transition">
+                  The LEGO® Store Fifth Avenue ↗
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=lululemon+Fifth+Avenue+New+York" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm text-xs text-textMain transition">
+                  lululemon ↗
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Nintendo+NEW+YORK" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm text-xs text-textMain transition">
+                  Nintendo NEW YORK ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-2">
+                <span class="font-medium text-accentSage text-xs block">☕ 中央公園附近咖啡</span>
+                <div class="flex flex-col gap-1.5 text-xs">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Sip+%26+Co.+Central+Park+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain hover:text-accentSage transition">• Sip & Co. ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Blank+Street+Coffee+Central+Park+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain hover:text-accentSage transition">• Blank Street ↗</a>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-2">
+                <span class="font-medium text-accentLavender text-xs block">☕ 百老匯附近咖啡</span>
+                <div class="flex flex-col gap-1.5 text-xs">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Bibble+%26+Sip+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain hover:text-accentLavender transition">• Bibble & Sip ↗</a>
+                </div>
+              </div>
+              
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-2">
+                <span class="font-medium text-accentSage text-xs block">☕ 第五大道附近咖啡</span>
+                <div class="flex flex-col gap-1.5 text-xs">
+                  <a href="https://www.google.com/maps/search/?api=1&query=WatchHouse+5th+Ave+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain hover:text-accentSage transition">• WatchHouse 5th Ave. ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Pomme+Palais+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain hover:text-accentSage transition">• Pomme Palais ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Day 2 下午咖啡廳首選與 Plan B 清單 -->
+            <div class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 border border-borderWarm space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-medium text-accentCoral">☕ Day 2 下午歇腳｜SoHo ＆ 格林威治村咖啡清單</span>
+                <span class="text-[11px] text-textMuted">週一營業時間參考</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-bgCard border border-accentCoral/40">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tartinery+Cafe+Bar+233+Thompson+St+New+York" target="_blank" rel="noopener noreferrer" class="text-textMain font-medium hover:text-accentCoral transition">
+                      ★ 指定首選：Tartinery Café - Bar（233 Thompson St） ↗
+                    </a>
+                    <span class="text-[11px] text-accentCoral">格林威治村</span>
+                  </div>
+                  <p class="text-textMuted mt-1 leading-relaxed">喝咖啡、吃法式點心或鹹甜派歇腳；天氣好可外帶走幾步到旁邊的華盛頓廣場公園坐著吃喝。</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+                  <a href="https://www.google.com/maps/search/?api=1&query=LOKL+Cafe+SoHo+Grand+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">LOKL Cafe SoHo ↗</span>
+                      <span class="text-[11px] text-textMuted">07:30–17:30</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">SoHo 南側 Grand St｜適合剛開始逛 SoHo 時先買杯咖啡或短暫休息。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Lyria+Crosby+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Café Lyria ↗</span>
+                      <span class="text-[11px] text-textMuted">08:00–17:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">SoHo 北側 Crosby St｜位於往格林威治村的動線上，質感空間適合午後歇腳。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Luna+West+Village+Hudson+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Cafe Luna West Village ↗</span>
+                      <span class="text-[11px] text-textMuted">08:00–17:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">西村 Hudson St｜若下午想順道繞去西村散步朝聖，有輕鬆街邊座位與輕食。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Sunriset+Cafe+%26+Vino+Greenwich+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Sunrisét Café & Vino ↗</span>
+                      <span class="text-[11px] text-textMuted">08:00–17:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">Greenwich Ave｜離 Mannes 非常近，適合下午已走到 13 街附近時就近休息。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=So+Good+Coffee+Bleecker+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">So Good Coffee（Bleecker St） ↗</span>
+                      <span class="text-[11px] text-accentTerra">07:00–14:00（打烊較早）</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">若中午剛到格林威治村一帶想外帶咖啡去公園喝可選這間。</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Day 3 下城華爾街 ＆ Day 3/4 切爾西周邊咖啡廳推薦 -->
+            <div class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 border border-borderWarm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-medium text-accentSky">☕ Day 3 & Day 4 咖啡補給｜下城華爾街 ＆ 切爾西推薦清單</span>
+                <span class="text-[11px] text-textMuted">點擊開啟 Google Maps</span>
+              </div>
+
+              <!-- 下城華爾街區 -->
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-medium text-accentSky">⚓ 下城華爾街／渡輪碼頭附近（Day 3）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <a href="https://www.google.com/maps/search/?api=1&query=787+Coffee+Pearl+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">787 Coffee（Pearl St） ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.8 · 至 18:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">Pearl St 近渡輪碼頭｜特色風味咖啡與糕點，走完銅牛或搭船前後買杯提神。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=La+Colombe+Coffee+Workshop+Wall+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">La Colombe Coffee Workshop ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.5 · 至 18:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">Wall St 上｜好找的精品連鎖咖啡館，逛華爾街中途坐下來喝杯拿鐵休息。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Conwell+Coffee+%26+Cocktail+Hall+Hanover+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Conwell Coffee & Cocktail Hall ↗</span>
+                      <span class="text-[11px] text-accentSky">★ 4.3 · 至 22:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">Hanover St｜空間寬敞、氣氛多元，適合多人同行歇腳，傍晚也開到較晚。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Ten+Thousand+Coffee+14+Wall+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Ten Thousand Coffee ↗</span>
+                      <span class="text-[11px] text-textMuted">★ 4.1 · 至 18:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">Wall St 14 號｜離華爾街核心區很近，飲品選擇多，適合快速外帶或短暫休息。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Bean+%26+Bean+Wall+St+Broadway+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block sm:col-span-2">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Bean & Bean Wall St ↗</span>
+                      <span class="text-[11px] text-accentTerra">★ 4.5 · 每日至 17:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">百老匯下城段｜自家烘焙咖啡與輕食，口感順口，建議 16:30 前前往。</p>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 切爾西區 -->
+              <div class="space-y-1.5 pt-1">
+                <div class="text-[11px] font-medium text-accentTerra">🛍️ 切爾西（Trader Joe's ＆ 雀兒喜市場動線）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Chelsea+W+23rd+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Café Chelsea ↗</span>
+                      <span class="text-[11px] text-accentSky">★ 4.2 · 07:00–23:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西西 23 街｜從雀兒喜市場往北走即可抵達，白天至晚間皆有營業。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=787+Coffee+W+15th+St+Chelsea+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">787 Coffee（西 15 街） ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.9 · 至 16:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">距離雀兒喜市場不遠｜特色咖啡飲品口碑極高，建議下午 4 點前造訪。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=A'more+Caffe+%26+Matcha+Chelsea+W+25th+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">A'more Caffe & Matcha ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.8 · 至 17:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西西 25 街｜提供咖啡與抹茶飲品，適合下午回飯店打包前歇腳。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Fellini+Coffee+Chelsea+8th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Fellini Coffee Chelsea ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.5 · 08:00–20:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西 8 大道｜靠近往北回中城與 MSG 的動線，下午至傍晚皆可順路買咖啡。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Citizen+of+Chelsea+W+25th+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Citizen of Chelsea ↗</span>
+                      <span class="text-[11px] text-accentTerra">★ 4.7 · 平日至 16:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西西 25 街｜澳式早午餐與自家烘焙咖啡（六日營業至 17:00）。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Coffee+Project+New+York+Chelsea+7th+Ave" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Coffee Project New York ↗</span>
+                      <span class="text-[11px] text-textMuted">★ 4.2 · 至 17:30</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西 7 大道近 Trader Joe's｜手沖與創意咖啡具特色，適合採買前後提神。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=Dear+Coffee+W+23rd+St+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">Dear Coffee ↗</span>
+                      <span class="text-[11px] text-accentSage">★ 4.8 · 至 18:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西西 23 街｜氣氛溫馨親切，適合回飯店放行李前歇腳。</p>
+                  </a>
+
+                  <a href="https://www.google.com/maps/search/?api=1&query=The+Commons+Chelsea+7th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+                    class="p-2.5 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderWarm space-y-1 transition block">
+                    <div class="flex justify-between gap-1">
+                      <span class="text-textMain font-medium">The Commons Chelsea ↗</span>
+                      <span class="text-[11px] text-accentTerra">★ 4.2 · 至 15:00</span>
+                    </div>
+                    <p class="text-[11px] text-textMuted leading-relaxed">切爾西 7 大道｜打烊較早，提供咖啡飲品與輕食三明治，適合午後較早補給。</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trader Joe's 重點採買店家卡片 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accentTerra/15 text-accentTerra border border-accentTerra/35 mb-2">
+                🛒 Day 3 下午 · 伴手禮大本營
+              </div>
+              <h2 class="text-lg sm:text-xl font-medium text-textMain">Trader Joe's (675 6th Ave 分店)</h2>
+            </div>
+            <div class="flex items-center gap-1 bg-bgBase px-2.5 py-1 rounded-xl border border-borderWarm text-xs font-medium text-accentTerra">
+              <span>★ 4.6</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+            位於<span class="text-textMain font-medium">切爾西（Chelsea）與熨斗區／格林威治村交界</span>一帶，Day 3 下午採買完直接搭車回飯店放貨、整理行李空間。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs text-textMuted bg-bgBase/80 p-3 rounded-xl border border-borderWarm">
+            <span>🕒 營業時間：<strong class="text-textMain font-medium">每日 8:00 AM – 9:00 PM</strong></span>
+          </div>
+
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Trader+Joe's+675+6th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-accentTerra text-bgBase hover:opacity-90 transition">
+              <span>📍 開啟 Trader Joe's Google 地圖 ↗</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== 頁籤 4：退房與提醒 ==================== -->
+      <section id="view-checkout" class="hidden space-y-4">
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accentSky/15 text-accentSky border border-accentSky/35">
+            📅 5/19 預先打包 · 5/20 (週四) 返程日重點
+          </div>
+          <h2 class="text-lg sm:text-xl font-medium text-textMain">退房、寄行李與赴機場實務提醒</h2>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+            Day 4 下午會先進行初步裝箱，銜接 <strong class="text-textMain font-medium">凌晨航班返抵台灣</strong>，讓最後一天在曼哈頓更從容。
+          </p>
+        </div>
+
+        <!-- 4 大核心提醒卡片 -->
+        <div class="space-y-3">
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentSage/20 text-accentSage font-medium text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-medium text-textMain">Day 4 先行裝箱、Day 5 留彈性空間</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                5/19 下午先將前幾天買的戰利品與 Trader Joe's 伴手禮初步裝箱；5/20 早上（10:00–11:00）退房寄放時留一點隨身小包空間，方便下午輕鬆小購物。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentTerra/20 text-accentTerra font-medium text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-medium text-textMain">重要物品隨身不寄放</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                <span class="text-textMain font-medium">護照、電子機票資訊、錢包、行動電源（不可託運）與常用藥品</span>請隨身背著，千萬不要鎖進寄放在 Hilton 櫃檯的大行李箱裡，並收好行李寄存憑證。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentSky/20 text-accentSky font-medium text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-medium text-textMain">預留領行李與叫車緩衝</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                曼哈頓傍晚至晚間尖峰極容易塞車，建議提早約 30 分鐘（約 <span class="text-textMain font-medium">18:30</span>）回到 Hilton New York Times Square 領取行李並叫車，留足時間應付等電梯、領行李與上車裝箱。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderWarm rounded-2xl p-4 sm:p-5 flex gap-3.5 items-start">
+            <div class="w-7 h-7 rounded-xl bg-accentLavender/20 text-accentLavender font-medium text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+              4
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-medium text-textMain">3 人赴機場記得叫「大型車」</h3>
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+                加上大件託運行李與伴手禮手提袋，使用 Uber / Lyft 叫車時務必選擇 <span class="text-textMain font-medium">UberXL / Lyft XL</span> 或大型休旅車款，避免後車廂塞不下。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 退房前隨身檢查表 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between border-b border-borderWarm pb-2.5">
+            <h3 class="text-sm font-medium text-textMain flex items-center gap-2">
+              <span>✅</span><span>5/20 退房前隨身確認清單</span>
+            </h3>
+            <span class="text-[11px] text-textMuted">自動儲存進度</span>
+          </div>
+          <div id="checkout-checklist" class="space-y-2">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== JavaScript 邏輯與資料庫 ==================== -->
+  <script>
+    // 1. 曼哈頓地標與 Google Maps 連結資料庫
+    const LOCATIONS = {
+      hilton: {
+        id: 'hilton',
+        shortName: 'Hilton 時代廣場飯店',
+        mapQuery: 'Hilton+New+York+Times+Square'
+      },
+      central_park: {
+        id: 'central_park',
+        shortName: '中央公園 (動物園 / The Mall)',
+        mapQuery: 'Central+Park+Zoo+New+York'
+      },
+      fifth_ave: {
+        id: 'fifth_ave',
+        shortName: '第五大道 (Bergdorf Goodman / 旗艦店)',
+        mapQuery: 'Bergdorf+Goodman+Fifth+Avenue+New+York'
+      },
+      aladin_theater: {
+        id: 'aladin_theater',
+        shortName: '阿拉丁',
+        mapQuery: 'New+Amsterdam+Theatre+Theater+District+New+York'
+      },
+      juniors: {
+        id: 'juniors',
+        shortName: "junior's 餐廳",
+        mapQuery: "Junior's+Restaurant+%26+Bakery+1515+Broadway+New+York"
+      },
+      soho: {
+        id: 'soho',
+        shortName: 'SoHo 蘇豪區',
+        mapQuery: 'SoHo+Shopping+District+New+York'
+      },
+      tartinery: {
+        id: 'tartinery',
+        shortName: 'Tartinery Café - Bar (233 Thompson St)',
+        mapQuery: 'Tartinery+Cafe+Bar+233+Thompson+St+New+York'
+      },
+      washington_sq: {
+        id: 'washington_sq',
+        shortName: '華盛頓廣場公園',
+        mapQuery: 'Washington+Square+Park+New+York'
+      },
+      da_andrea: {
+        id: 'da_andrea',
+        shortName: 'Da Andrea Greenwich Village (35 W 13th St)',
+        mapQuery: 'Da+Andrea+Greenwich+Village+35+W+13th+St+New+York'
+      },
+      mannes: {
+        id: 'mannes',
+        shortName: 'Mannes 音樂學院',
+        mapQuery: 'Mannes+School+of+Music+The+New+School+New+York'
+      },
+      wall_street: {
+        id: 'wall_street',
+        shortName: '華爾街銅牛 Charging Bull',
+        mapQuery: 'Charging+Bull+Bowling+Green+New+York'
+      },
+      staten_ferry: {
+        id: 'staten_ferry',
+        shortName: '史泰登島渡輪 (Whitehall Terminal)',
+        mapQuery: 'Staten+Island+Ferry+Whitehall+Terminal+New+York'
+      },
+      trader_joes: {
+        id: 'trader_joes',
+        shortName: "Trader Joe's 超市 (675 6th Ave)",
+        mapQuery: "Trader+Joe's+675+6th+Ave+New+York"
+      },
+      chelsea_market: {
+        id: 'chelsea_market',
+        shortName: '雀兒喜市場 Chelsea Market',
+        mapQuery: 'Chelsea+Market+New+York'
+      },
+      msg: {
+        id: 'msg',
+        shortName: '麥迪遜廣場花園 (MSG)',
+        mapQuery: 'Madison+Square+Garden+New+York'
+      }
+    };
+
+    // 2. 每日行程完整資料 (Day 0 ~ Day 5)
+    const ITINERARY_DAYS = [
+      {
+        dayIndex: 0,
+        code: 'Day 0',
+        date: '5/15 (六)',
+        title: '抵達與入住',
+        accent: '#8DA897', // 霧面鼠尾草綠
+        items: [
+          {
+            time: '20:40-',
+            title: '抵達後叫車至飯店辦理入住',
+            note: '1. 抵達後叫車至 Hilton New York Times Square 辦理入住。<br>2. 叫外送(Shake Shack)、休息。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'food',
+            shortcutLabel: '查看深夜外送清單 →'
+          }
+        ]
+      },
+      {
+        dayIndex: 1,
+        code: 'Day 1',
+        date: '5/16 (日)',
+        title: '中央公園與百老匯之夜',
+        accent: '#C8A986', // 香檳砂岩金
+        items: [
+          {
+            time: '11:00–12:00',
+            title: '早午餐時光',
+            note: '買貝果(Bagel to Sandwich)與咖啡(Bluestone Lane)回去吃，或直接叫外送。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'food',
+            shortcutLabel: '查看步行美食清單 →'
+          },
+          {
+            time: '12:00–14:30',
+            title: '中央公園散步與第五大道逛街',
+            note: '1. 走訪中央公園(中央公園動物園／The Mall and Literary Walk)。<br>2. 沿著第五大道往下逛(Bergdorf Goodman)，並慢慢往劇場前進。<br>3. 視體力找咖啡廳坐或回飯店休息。',
+            locationId: 'central_park',
+            pinNumber: 2,
+            shortcutTab: 'souvenirs',
+            shortcutLabel: '查看第五大道逛街清單 →'
+          },
+          {
+            time: '14:30–18:30',
+            title: '百老匯音樂劇之夜',
+            note: '1. 百老匯音樂劇(15:00開始，2.5小時)。<br>2. 結束後逛逛或回飯店休息。',
+            locationId: 'aladin_theater',
+            pinNumber: 3
+          },
+          {
+            time: '18:30–',
+            title: '好吃晚餐與飯後散步',
+            note: '1. 晚餐時間。<br>2. 繼續逛第五大道還想逛的店，或是時代廣場走走。',
+            locationId: 'juniors',
+            pinNumber: 4,
+            shortcutTab: 'food',
+            shortcutLabel: '查看百老匯生活圈美食清單 →'
+          }
+        ]
+      },
+      {
+        dayIndex: 2,
+        code: 'Day 2',
+        date: '5/17 (一)',
+        title: 'SOHO區、格林威治村與畢業獨奏會',
+        accent: '#C48B78', // 莫蘭迪陶土粉
+        items: [
+          {
+            time: '11:00–12:00',
+            title: '早午餐時光',
+            note: '1. 買早午餐回房吃或直接叫外送。<br>2. 吃飽整理好後搭地鐵(E 線等)往南前往SoHo區。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'food',
+            shortcutLabel: '查看步行美食清單 →'
+          },
+          {
+            time: '12:00–17:30',
+            title: 'SoHo區逛街',
+            note: '1. SoHo區逛逛。<br>2. coffee break: Tartinery Café - Bar。<br>3. 天氣好可外帶走幾步到旁邊的華盛頓廣場公園坐著吃喝。',
+            locations: [
+              { locationId: 'soho', pinNumber: 2 },
+              { locationId: 'tartinery', pinNumber: 3 },
+              { locationId: 'washington_sq', pinNumber: 4 }
+            ],
+            shortcutTab: 'souvenirs',
+            shortcutLabel: '查看SOHO區咖啡廳選擇 →'
+          },
+          {
+            time: '17:30–18:30',
+            title: '晚餐時間',
+            note: '1. 晚餐時間(Da Andrea Greenwich Village)提前吃晚餐。<br>2. 吃飽前往音樂會場地。',
+            locationId: 'da_andrea',
+            pinNumber: 5,
+            shortcutTab: 'food',
+            shortcutLabel: 'SOHO區美食清單 →'
+          },
+          {
+            time: '18:30–21:30',
+            title: 'Mannes 畢業獨奏會',
+            note: '音樂會(時間待確認）。',
+            locationId: 'mannes',
+            pinNumber: 6
+          },
+          {
+            time: '21:30–',
+            title: '會後小聚或 3 人叫車回中城',
+            note: '1. 附近小聚(OLIO E PIÙ / Boucherie），或叫車返回飯店休息。',
+            locationId: 'hilton',
+            pinNumber: 7,
+            shortcutTab: 'food',
+            shortcutLabel: '查看營業至 24:00 餐廳 →'
+          }
+        ]
+      },
+      {
+        dayIndex: 3,
+        code: 'Day 3',
+        date: '5/18 (二)',
+        title: '華爾街、自由女神與 Trader Joe\'s',
+        accent: '#7BA4C7', // 莫蘭迪霧冰藍
+        items: [
+          {
+            time: '11:00–12:00',
+            title: '早午餐時光',
+            note: '買回房吃或直接叫外送，吃飽整理好後準備前往下城。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'food',
+            shortcutLabel: '查看步行美食清單 →'
+          },
+          {
+            time: '12:00–16:30',
+            title: '華爾街銅牛 ＆ 史泰登島渡輪遠眺自由女神',
+            note: '1. 走訪華爾街銅牛拍照、感受金融區街景。<br>2. 步行至 Whitehall Terminal 搭乘史泰登島渡輪(free)。<br>3. 遠眺自由女神像與港灣(單趟約 25 分鐘，含候船與往返約 1.5–2 小時）。',
+            locations: [
+              { locationId: 'wall_street', pinNumber: 2 },
+              { locationId: 'staten_ferry', pinNumber: 3 }
+            ],
+            shortcuts: [
+              { tab: 'souvenirs', label: '查看下城華爾街咖啡廳 →' },
+              { tab: 'food', label: '查看下城華爾街餐廳 →' }
+            ]
+          },
+          {
+            time: '16:30–18:30',
+            title: '往北返回切爾西逛 Trader Joe\'s ＆ 回飯店放貨',
+            note: '1. 往北到 Trader Joe\'s（切爾西／格林威治村交界一帶)。<br>2. 採買完回飯店放戰利品、整理行李空間並稍作休息。',
+            locations: [
+              { locationId: 'trader_joes', pinNumber: 4 },
+              { locationId: 'hilton', pinNumber: 5 }
+            ],
+            shortcuts: [
+              { tab: 'souvenirs', label: '查看切爾西咖啡廳 →' },
+              { tab: 'food', label: '查看切爾西周邊餐廳 →' }
+            ]
+          },
+          {
+            time: '18:30-',
+            title: '市區晚餐與休息時光',
+            note: '晚餐時間與飯後走走。',
+            locationId: 'hilton',
+            pinNumber: 6,
+            shortcutTab: 'food',
+            shortcutLabel: '查看中城／切爾西晚餐清單 →'
+          }
+        ]
+      },
+      {
+        dayIndex: 4,
+        code: 'Day 4',
+        date: '5/19 (三)',
+        title: '雀兒喜市場、初步打包與 NBA 季後賽夜',
+        accent: '#A799B7', // 霧感薰衣草
+        items: [
+          {
+            time: '11:00–12:00',
+            title: '早午餐時光',
+            note: '1. 買回房吃或直接叫外送。<br>2. 出發前往切爾西一帶。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'food',
+            shortcutLabel: '查看步行美食清單 →'
+          },
+          {
+            time: '12:00–16:00',
+            title: '雀兒喜市場逛街、午餐與點心',
+            note: '1. 雀兒喜市場。<br>2. coffee break: Café Chelsea / 787 Coffee / Fellini Coffee。',
+            locationId: 'chelsea_market',
+            pinNumber: 2,
+            shortcutTab: 'souvenirs',
+            shortcutLabel: '查看切爾西周邊咖啡廳 →'
+          },
+          {
+            time: '16:00–17:30',
+            title: '回飯店初步裝箱打包與休息',
+            note: '回飯店初步打包、整理行李空間，並稍作休息。',
+            locationId: 'hilton',
+            pinNumber: 3,
+            shortcutTab: 'checkout',
+            shortcutLabel: '查看打包與退房提醒 →'
+          },
+          {
+            time: '17:30-',
+            title: '晚餐與NBA',
+            note: '吃完晚餐看NBA，或買食物進場。',
+            locationId: 'msg',
+            pinNumber: 4,
+            shortcutTab: 'food',
+            shortcutLabel: '查看 MSG 周邊餐廳清單 →'
+          }
+        ]
+      },
+      {
+        dayIndex: 5,
+        code: 'Day 5',
+        date: '5/20 (四)',
+        title: '退房寄行李、輕鬆散步與晚間赴機場',
+        accent: '#8DA897', // 霧面鼠尾草綠
+        items: [
+          {
+            time: '10:00–11:00',
+            title: '辦理退房＋寄放行李',
+            note: '完成最後打包與退房，將大行李寄放在飯店，隨身帶好護照、機票與貴重物品。',
+            locationId: 'hilton',
+            pinNumber: 1,
+            shortcutTab: 'checkout',
+            shortcutLabel: '退房提醒頁籤 →'
+          },
+          {
+            time: '11:00–18:30',
+            title: '中城周邊輕鬆走走＋小購物',
+            note: '1. 飯店附近或中城周邊輕鬆散步、吃早午餐(LOS TACOS No.1)、喝咖啡(WatchHouse 5th Ave.)。<br>2. 第五大道走走逛逛。<br>3. 吃點點心或晚餐。',
+            shortcuts: [
+              { tab: 'food', label: '查看步行美食清單 →' },
+              { tab: 'souvenirs', label: '查看第五大道逛街清單 →' }
+            ]
+          },
+          {
+            time: '18:30–19:30',
+            title: '回飯店取行李＋3 人叫大車赴機場',
+            note: '回 Hilton New York Times Square 領回寄放行李，清點隨身物品後 3 人叫大車前往機場銜接凌晨航班返抵台灣。',
+            locationId: 'hilton',
+            pinNumber: 2
+          }
+        ]
+      }
+    ];
+
+    // 3. 互動清單預設項目
+    const DEFAULT_CHECKOUT_ITEMS = [
+      { id: 'c1', text: 'Day 4 已完成戰利品與伴手禮初步裝箱' },
+      { id: 'c2', text: '護照、電子機票、錢包已放入隨身包' },
+      { id: 'c3', text: '行動電源、鋰電池已取出（不可放寄放箱/託運）' },
+      { id: 'c4', text: '妥善收好 Hilton 行李寄存憑證單' },
+      { id: 'c5', text: '18:30 前回到飯店取行李並預約大型車 (UberXL)' }
+    ];
+
+    // 4. 應用程式狀態
+    let currentTab = 'itinerary';
+    let currentDayIndex = 0;
+
+    // 5. 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDaySelector();
+      selectDay(0);
+      renderChecklists();
+    });
+
+    // 6. 切換主分頁 (藝廊極簡底線分頁樣式)
+    function switchMainTab(tabName) {
+      currentTab = tabName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.classList.remove('border-accentAmber', 'text-textMain');
+        btn.classList.add('border-transparent', 'text-textMuted');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('border-transparent', 'text-textMuted');
+      activeBtn.classList.add('border-accentAmber', 'text-textMain');
+
+      ['itinerary', 'food', 'souvenirs', 'checkout'].forEach(name => {
+        const el = document.getElementById(`view-${name}`);
+        if (name === tabName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // 7. 渲染天數按鈕網格
+    function renderDaySelector() {
+      const grid = document.getElementById('day-selector-grid');
+      grid.innerHTML = ITINERARY_DAYS.map((day, idx) => {
+        const isSelected = idx === currentDayIndex;
+        return `
+          <button onclick="selectDay(${idx})"
+            class="text-left p-3 rounded-xl border transition-all duration-150 ${
+              isSelected
+                ? 'shadow-sm'
+                : 'bg-bgCard border-borderWarm hover:bg-bgCardHover'
+            }"
+            style="${
+              isSelected
+                ? `background-color: ${day.accent}; border-color: ${day.accent}; color: #121315;`
+                : ''
+            }">
+            <div class="text-xs sm:text-sm font-semibold leading-tight" style="${!isSelected ? `color: ${day.accent};` : ''}">
+              ${day.code}
+            </div>
+            <div class="text-[11px] sm:text-xs mt-0.5 ${isSelected ? 'text-[#121315]/80 font-medium' : 'text-textMuted'}">
+              ${day.date}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 8. 選擇某一天並更新詳情卡片
+    function selectDay(dayIndex) {
+      currentDayIndex = dayIndex;
+      renderDaySelector();
+
+      const day = ITINERARY_DAYS[dayIndex];
+      const container = document.getElementById('day-detail-container');
+
+      const itemsHtml = day.items.map((item) => {
+        // 支援單一地點 (locationId) 與多地點 (locations 陣列)
+        const locList = item.locations
+          ? item.locations.map(entry => ({ loc: LOCATIONS[entry.locationId], pinNumber: entry.pinNumber })).filter(x => x.loc)
+          : (item.locationId && LOCATIONS[item.locationId] ? [{ loc: LOCATIONS[item.locationId], pinNumber: item.pinNumber }] : []);
+
+        // 支援單一捷徑 (shortcutTab) 與多捷徑 (shortcuts 陣列)
+        const shortcutList = item.shortcuts
+          ? item.shortcuts
+          : (item.shortcutTab ? [{ tab: item.shortcutTab, label: item.shortcutLabel }] : []);
+
+        return `
+          <div class="py-4 first:pt-2 last:pb-1 border-b border-borderWarm last:border-none">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-5">
+              <!-- 時間欄 -->
+              <div class="sm:w-28 flex-shrink-0 text-xs font-medium pt-0.5" style="color: ${day.accent};">
+                ${item.time}
+              </div>
+
+              <!-- 內容欄 -->
+              <div class="flex-1 space-y-2.5">
+                <h3 class="text-sm sm:text-base font-medium text-textMain leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-[13.5px] text-textMuted leading-relaxed">
+                  ${item.note}
+                </p>
+
+                <!-- 直接連結 Google Maps 的地點膠囊與跨頁籤捷徑（垂直分行排列） -->
+                ${(locList.length > 0 || shortcutList.length > 0) ? `
+                  <div class="flex flex-col items-start gap-2 pt-0.5">
+                    ${locList.map(({ loc, pinNumber }) => `
+                      <a href="https://www.google.com/maps/search/?api=1&query=${loc.mapQuery}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border hover:brightness-110 active:scale-95"
+                        style="background-color: ${day.accent}18; border-color: ${day.accent}55; color: ${day.accent};">
+                        <span>📍 ${pinNumber}. ${loc.shortName}</span>
+                        <span class="opacity-80">↗</span>
+                      </a>
+                    `).join('')}
+
+                    ${shortcutList.map(sc => `
+                      <button onclick="switchMainTab('${sc.tab}')"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-borderWarm bg-bgBase/80 text-textMuted hover:text-textMain hover:bg-bgCardHover transition">
+                        <span>${sc.label}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2.5 pb-4 mb-2 border-b border-borderWarm">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold text-[#121315]" style="background-color: ${day.accent};">
+              ${day.code}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-textMain">
+              ${day.date}
+            </span>
+            <span class="text-xs sm:text-sm text-textMuted">
+              ${day.title}
+            </span>
+          </div>
+          <div>
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+
+      // 底部下一天按鈕
+      const footer = document.getElementById('next-day-footer');
+      if (dayIndex < ITINERARY_DAYS.length - 1) {
+        const nextDay = ITINERARY_DAYS[dayIndex + 1];
+        footer.innerHTML = `
+          <button onclick="selectDay(${dayIndex + 1})"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border transition hover:bg-bgCard"
+            style="border-color: ${nextDay.accent}55; color: ${nextDay.accent};">
+            <span>${nextDay.code} ${nextDay.date} →</span>
+          </button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button onclick="switchMainTab('checkout')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-accentSky/55 text-accentSky hover:bg-bgCard transition">
+            <span>查看 5/20 退房與行李提醒 →</span>
+          </button>
+        `;
+      }
+    }
+
+    // 9. 退房檢查表 (支援 localStorage 記憶勾選狀態)
+    function renderChecklists() {
+      const savedState = JSON.parse(localStorage.getItem('nyc_5d5n_moma_checks_v2') || '{}');
+      const container = document.getElementById('checkout-checklist');
+      if (!container) return;
+
+      container.innerHTML = DEFAULT_CHECKOUT_ITEMS.map(item => {
+        const checked = !!savedState[item.id];
+        return `
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-bgBase/80 hover:bg-bgBase border border-borderWarm cursor-pointer transition select-none">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}', this.checked)"
+              class="w-4 h-4 rounded accent-[#8DA897] cursor-pointer" />
+            <span class="text-xs sm:text-sm ${checked ? 'line-through text-textMuted' : 'text-textMain'}">
+              ${item.text}
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheckItem(id, isChecked) {
+      const savedState = JSON.parse(localStorage.getItem('nyc_5d5n_moma_checks_v2') || '{}');
+      savedState[id] = isChecked;
+      localStorage.setItem('nyc_5d5n_moma_checks_v2', JSON.stringify(savedState));
+      renderChecklists();
+    }
+  </script>
+</body>
+</html>
     tailwind.config = {
       theme: {
         extend: {
