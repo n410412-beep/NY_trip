@@ -79,9 +79,9 @@
         </h1>
       </header>
 
-      <!-- 主功能頁籤 (4 個藝廊極簡底線分頁) -->
+      <!-- 主功能頁籤 (6 個藝廊極簡底線分頁) -->
       <nav class="px-5 sm:px-8 pt-1 overflow-x-auto">
-        <div class="flex gap-6 whitespace-nowrap">
+        <div class="flex gap-5 sm:gap-6 whitespace-nowrap">
           <button onclick="switchMainTab('itinerary')" id="tab-btn-itinerary"
             class="main-tab-btn pb-3 border-b-2 border-accentAmber text-textMain text-xs sm:text-sm font-medium transition-all">
             行程導覽
@@ -93,6 +93,14 @@
           <button onclick="switchMainTab('souvenirs')" id="tab-btn-souvenirs"
             class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
             採買與咖啡
+          </button>
+          <button onclick="switchMainTab('chelsea')" id="tab-btn-chelsea"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            雀兒喜市場
+          </button>
+          <button onclick="switchMainTab('supermarket')" id="tab-btn-supermarket"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            超市採買
           </button>
           <button onclick="switchMainTab('checkout')" id="tab-btn-checkout"
             class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
@@ -1148,39 +1156,584 @@
           </div>
         </div>
 
-        <!-- 3. Trader Joe's 重點採買店家卡片 -->
+      </section>
+
+      <!-- ==================== 頁籤 4：雀兒喜市場 (Chelsea Market 獨立分頁) ==================== -->
+      <section id="view-chelsea" class="hidden space-y-5">
+        <!-- 頂部導覽與動線總覽 -->
         <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-3.5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-borderWarm pb-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accentTerra/15 text-accentTerra border border-accentTerra/35 mb-2">
-                🛒 Day 3 下午 · 伴手禮大本營
+              <span class="text-[11px] font-medium tracking-wider text-accentLavender uppercase">DAY 4 · CHELSEA MARKET GUIDE</span>
+              <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">雀兒喜市場（Chelsea Market）完整攻略</h2>
+              <p class="text-xs text-textMuted mt-1 leading-relaxed">
+                前身為發明 Oreo 的 Nabisco 餅乾工廠，集結美食、甜點、選物與伴手禮。3 位女生中午進去最適合「各點幾樣一起分食＋邊走邊逛」。
+              </p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Chelsea+Market+75+9th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full text-xs font-medium bg-accentLavender/15 text-accentLavender border border-accentLavender/40 hover:brightness-110 transition">
+              📍 開啟市場地圖 ↗
+            </a>
+          </div>
+
+          <!-- 12:00–16:00 不走回頭路動線 -->
+          <div class="p-3.5 rounded-xl bg-bgBase/80 border border-accentLavender/35 space-y-1.5 text-xs">
+            <div class="font-medium text-accentLavender">💡 Day 4（12:00–16:00）不走回頭路動線建議</div>
+            <p class="text-textMuted leading-relaxed">
+              • <strong class="text-textMain font-medium">12:00–14:15</strong>：進市場先吃午餐（如 <span class="text-textMain">龍蝦堡 ＋ Tacos ＋ 迷你甜甜圈</span>）➔ 順路逛 Artists & Fleas、Anthropologie 並採買 Fat Witch 布朗尼／Chelsea Market Baskets 伴手禮。<br>
+              • <strong class="text-textMain font-medium">14:15–16:00</strong>：從市場 <span class="text-textMain">10 大道側出口</span>出來，先走到河岸邊 <span class="text-textMain">小島公園（Little Island）</span> 拍照 20 分鐘，再直接走樓梯上 <span class="text-textMain">高線公園（The High Line）</span> 往北散步去搭車回飯店放貨。
+            </p>
+          </div>
+        </div>
+
+        <!-- 一、必吃正餐鹹食 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">01 · SAVORY EATS</span>
+            <h3 class="text-base sm:text-lg font-medium text-textMain mt-0.5">必吃正餐鹹食（適合 3 人點不同攤位分食）</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Lobster+Place+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">The Lobster Place ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">海鮮／龍蝦堡</span>
               </div>
-              <h2 class="text-lg sm:text-xl font-medium text-textMain">Trader Joe's (675 6th Ave 分店)</h2>
-            </div>
-            <div class="flex items-center gap-1 bg-bgBase px-2.5 py-1 rounded-xl border border-borderWarm text-xs font-medium text-accentTerra">
-              <span>★ 4.6</span>
-            </div>
-          </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                市場最具代表性海鮮市場，推薦奶油味濃郁的緬因州龍蝦堡（Maine Lobster Roll）、生蠔或壽司拼盤，3 人分食剛好不膩。
+              </p>
+            </a>
 
-          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
-            位於<span class="text-textMain font-medium">切爾西（Chelsea）與熨斗區／格林威治村交界</span>一帶，Day 3 下午採買完直接搭車回飯店放貨、整理行李空間。
-          </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=LOS+TACOS+No.+1+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">LOS TACOS No. 1 ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">經典墨西哥捲餅</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                分店中的經典！必點現壓現烤玉米餅皮的 Adobada（醃烤豬肉）或 Carne Asada（烤牛肉），排隊人潮多但前進很快。
+              </p>
+            </a>
 
-          <div class="flex flex-wrap items-center gap-2 text-xs text-textMuted bg-bgBase/80 p-3 rounded-xl border border-borderWarm">
-            <span>🕒 營業時間：<strong class="text-textMain font-medium">每日 8:00 AM – 9:00 PM</strong></span>
-          </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Miznon+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Miznon ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">以色列口袋餅</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                名廚開設排隊名店，招牌是慢烤焦香的「整顆烤花椰菜（Whole Roasted Cauliflower）」與塞滿燉牛肉的 Pita 口袋餅。
+              </p>
+            </a>
 
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/search/?api=1&query=Trader+Joe's+675+6th+Ave+New+York" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-accentTerra text-bgBase hover:opacity-90 transition">
-              <span>📍 開啟 Trader Joe's Google 地圖 ↗</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Very+Fresh+Noodles+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Very Fresh Noodles ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">現拉手工寬麵</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                現場可看師傅現拉寬麵，想喝熱湯或重口味推薦紅燒台灣牛肉麵或香辣油潑扯麵，麵條極有嚼勁。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block sm:col-span-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Hoi An ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">越式法國麵包／春捲</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                主打現做越式法國麵包（Bánh Mì）與清爽生春捲，吃膩美式重口味時很適合來一份分食。
+              </p>
             </a>
           </div>
         </div>
 
+        <!-- 二、必喝飲料與甜點 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentTerra uppercase">02 · SWEETS & COFFEE</span>
+            <h3 class="text-base sm:text-lg font-medium text-textMain mt-0.5">必喝飲料與甜點（下午茶／嘴饞補給）</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Doughnuttery+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Doughnuttery ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">現炸迷你甜甜圈</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                現場機器現炸一口大小甜甜圈，裹上肉桂糖、覆盆子、抹茶或焦糖海鹽糖粉，3 人點一盒邊走邊吃超療癒。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Seed+%2B+Mill+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Seed + Mill ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">中東芝麻霜淇淋</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                紐約文青圈超紅芝麻專賣店，必點絲滑濃郁的芝麻霜淇淋（Tahini Soft Serve），甜度適中不死甜。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=L'Arte+del+Gelato+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">L'Arte del Gelato ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">義式手工冰淇淋</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                位於 9 大道入口附近，口感綿密清爽，推薦開心果（Pistachio）或水果雪酪口味。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Pulley+Coffee+Bar+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Pulley Coffee Bar / Day Drinks ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">市場內咖啡</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                市場內獨立烘豆品牌 Pulley Coffee Bar，或主打氮氣冷萃與氣泡茶的 Day Drinks，配甜點很剛好。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Starbucks+Reserve+Roastery+New+York+61+9th+Ave" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-accentSage/40 space-y-1.5 transition block sm:col-span-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">★ 小加碼：Starbucks Reserve Roastery（星巴克臻選烘焙工坊） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">9 大道出口斜對面</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                走出市場 9 大道出口斜對面即達，超大間旗艦級烘焙工坊，可順路進去參觀並購買紐約限定城市杯。
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <!-- 三、好逛特色選物與市集 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentSky uppercase">03 · CURATED SHOPS & FLEA</span>
+            <h3 class="text-base sm:text-lg font-medium text-textMain mt-0.5">好逛特色選物與市集</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Artists+%26+Fleas+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Artists & Fleas ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">獨立設計師市集</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                集結超過 30 個紐約在地設計師與藝術家攤位，手工飾品、香氛蠟燭、復古墨鏡與插畫明信片超好挖寶不撞款。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Anthropologie+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Anthropologie ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">居家雜貨／服飾</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                一樓大型分店，除了美式波西米亞風服飾，居家香氛、英文字母復古馬克杯、餐具與小飾品精緻有質感。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Fishs+Eddy+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Fishs Eddy ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">紐約經典餐具</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                充滿美式幽默與紐約天際線圖案的盤子、馬克杯、玻璃杯與廚房小物，實用又有紐約紀念意義。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Posman+Books+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Posman Books ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">獨立書店／文具</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                除了書籍外，陳列大量紐約主題磁鐵、幽默卡片、托特包與設計文具，適合挑小禮物送朋友。
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <!-- 四、必買伴手禮清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-3">
+            <span class="text-[11px] font-medium tracking-wider text-accentSage uppercase">04 · SOUVENIRS TO BRING HOME</span>
+            <h3 class="text-base sm:text-lg font-medium text-textMain mt-0.5">必買伴手禮清單（可帶回台灣）</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Fat+Witch+Bakery+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Fat Witch Bakery（胖女巫布朗尼） ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">獨立包裝禮盒</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                市場最知名伴手禮！原味、核桃、焦糖、抹茶、雙倍巧克力等濃郁布朗尼，建議先單顆現吃再買獨立包裝禮盒。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Li-Lac+Chocolates+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Li-Lac Chocolates ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">百年手工巧克力</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                1923 年創立曼哈頓最古老巧克力店，必買自由女神像、帝國大廈立體造型巧克力與杏仁脆片。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Chelsea+Market+Baskets+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Chelsea Market Baskets ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">職人零食雜貨</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                精選紐約小眾美食選物店，松露洋芋片、自由女神造型茶包、手工餅乾與辣醬，一站買齊高顏值伴手禮。
+              </p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Buon'Italia+Chelsea+Market+New+York" target="_blank" rel="noopener noreferrer"
+              class="p-3.5 sm:p-4 rounded-xl bg-bgBase/80 hover:bg-bgCardHover border border-borderWarm space-y-1.5 transition block">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm font-medium text-textMain">Buon'Italia ↗</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">義式食材超市</span>
+              </div>
+              <p class="text-xs text-textMuted leading-relaxed">
+                位於下層 Chelsea Local，喜歡下廚可在這裡挖寶義大利進口松露醬、造型義大利麵、橄欖油與香料。
+              </p>
+            </a>
+          </div>
+        </div>
       </section>
 
-      <!-- ==================== 頁籤 4：退房與提醒 ==================== -->
+      <!-- ==================== 頁籤 5：超市採買 (Trader Joe's & Target 獨立分頁) ==================== -->
+      <section id="view-supermarket" class="hidden space-y-5">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
+          特別區分 <span class="text-accentSage font-medium">「可常溫帶回國」</span> 與 <span class="text-accentSky font-medium">「紐約現場吃」</span>，採買伴手禮與飯店補給時一目了然。
+        </p>
+
+        <!-- 區塊一：Trader Joe's 必買人氣清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-borderWarm pb-3">
+            <div>
+              <span class="text-[11px] font-medium tracking-wider text-accentTerra uppercase">DAY 3 AFTERNOON · TRADER JOE'S</span>
+              <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">Trader Joe's（缺德舅）必買人氣清單</h2>
+              <p class="text-xs text-textMuted mt-1">675 6th Ave 分店（每日 08:00–21:00）｜主打高 CP 值自有品牌，買伴手禮分送親友主力戰場：</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Trader+Joe's+675+6th+Ave+New+York" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full text-xs font-medium bg-accentTerra/15 text-accentTerra border border-accentTerra/40 hover:brightness-110 transition">
+              📍 6th Ave 分店地圖 ↗
+            </a>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 1. 經典零食與餅乾 -->
+            <div class="text-xs font-medium text-accentTerra pt-0.5">1. 經典零食與餅乾（最適合帶回台灣）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">黑巧克力花生醬杯</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">人氣王 No.1</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Dark Chocolate Peanut Butter Cups｜濃郁微苦黑巧克力包微鹹花生醬，盒裝分送超受歡迎（建議放托運防融化）。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">蝴蝶餅乾系列</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">鹹甜涮嘴</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Pretzel Slims（海鹽／Everything 香料薄脆片）與牛奶巧克力脆餅（Milk Chocolate Covered Pretzels）。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">奶油威化捲禮盒</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">辦公室下午茶</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">A Dozen Sweet Bites / Chocolatey Coated Wafer Rolls / Vanilla Wafers｜鐵罐或盒裝體面、甜度適中。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">松露洋芋片 ＆ 松露堅果</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">內行人最愛</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Truffle Potato Chips / Truffle Marcona Almonds｜松露馬可納杏仁體積小好塞箱；洋芋片較蓬建議最後放。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">玉米片與爆米花</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">高回購率</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Elote Corn Chip Dippers（墨西哥烤玉米微辣起司脆片）與 Movie Theater Popcorn 電影院爆米花。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">酸甜軟糖系列</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">果汁 Q 彈</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Scandinavian Swimmers 海洋生物軟糖 / Sour Jelly Beans｜造型可愛、果汁感十足、口感比一般美式軟糖更 Q。</p>
+              </div>
+            </div>
+
+            <!-- 2. 調味料、抹醬與飲品 -->
+            <div class="text-xs font-medium text-accentCoral pt-2">2. 調味料、抹醬與飲品（自用／送愛下廚親友）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">綜合貝果香料粉</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">紐約代表性</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Everything But The Bagel Seasoning｜撒在酪梨吐司、炒蛋或沙拉上立刻變身紐約早午餐風味。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">松露粉 ＆ 松露醬</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">香氣濃郁</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Truffle Powder Seasoning（輕巧好帶）與 Black Truffle Alfredo Sauce（玻璃瓶裝需放托運）。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Speculoos 焦糖餅乾抹醬</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">需放托運</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Cookie Butter｜比利時蓮花餅乾風味，分滑順（Creamy）與顆粒（Crunchy）兩種，塗吐司超邪惡。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">有機楓糖漿 ＆ 茶包</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">平價好帶</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Organic Maple Syrup / Manuka Honey（小瓶裝划算），以及盒裝伯爵茶（Earl Grey）、薄荷茶包。</p>
+              </div>
+            </div>
+
+            <!-- 3. 帆布購物袋 -->
+            <div class="text-xs font-medium text-accentSage pt-2">3. 帆布購物袋（超實用伴手禮！）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">經典藍白帆布托特包 ＆ 紐約環保袋</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">US$ 0.99–4</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">收銀台旁大容量經典帆布袋（約 US$ 3–4）與紐約限定插畫環保袋（US$ 0.99），裝戰利品或送人超讚。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">小型保冷袋（Mini Insulated Tote）</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">搶手限量</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">台灣人最愛買的迷你保冷袋，常被搶購一空，若架上有補貨建議直接入手。</p>
+              </div>
+            </div>
+
+            <!-- 4. 紐約現場吃／飯店宵夜 -->
+            <div class="text-xs font-medium text-accentSky pt-2">4. 紐約現場吃／飯店宵夜（不可帶回台灣）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-accentSky/35 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">橘子雞 ＆ 韓式牛小排（冷凍區）</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">飯店現場吃</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Mandarin Orange Chicken / Korean Style Beef Short Ribs｜冷凍區冠軍（房內有微波爐可當宵夜）。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-accentSky/35 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">布里起司 ＆ 新鮮草莓、藍莓</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">飯店現場吃</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">紐約乳製品與莓果新鮮便宜，買回飯店當早餐或宵夜最剛好（搭機前務必吃完）。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊二：Target 必買人氣清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-borderWarm pb-3">
+            <div>
+              <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">WALKING 4 MINS · TARGET</span>
+              <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">Target（紅靶子）必買人氣清單</h2>
+              <p class="text-xs text-textMuted mt-1">時代廣場 Hilton 飯店對面（走路 4 分鐘），營業至深夜，適合買美國限定口味與補貨：</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Target+Times+Square+42nd+St+New+York" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full text-xs font-medium bg-accentCoral/15 text-accentCoral border border-accentCoral/40 hover:brightness-110 transition">
+              📍 42 街店地圖 ↗
+            </a>
+          </div>
+
+          <div class="space-y-3">
+            <!-- 1. 美國國民零食與限定口味 -->
+            <div class="text-xs font-medium text-accentCoral pt-0.5">1. 美國國民零食與限定口味（帶回台灣超划算）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Ghirardelli（吉拉德利）巧克力</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">百年名牌</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">推薦海鹽焦糖夾心黑巧克力（Sea Salt Caramel）或綜合口味大包裝（Assorted Squares），質感好不踩雷。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Reese's 花生醬巧克力</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">推薦 Thins 版</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">美國國民級甜點，推薦買 Thins（薄片版），巧克力與花生醬比例更剛好、不會太甜膩。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Oreo 美國限定特殊口味</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentCoral/15 text-accentCoral whitespace-nowrap">台灣買不到</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">架上常有 Birthday Cake 生日蛋糕、Mint 薄荷、Peanut Butter 花生醬、Golden 金色香草與 Thins 超薄系列。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Pepperidge Farm（琣伯莉）餅乾</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">台灣半價</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">美國買價格幾乎台灣一半！推薦 Milano 米蘭夾心餅乾（薄荷／黑巧克力）與 Chessmen 棋子奶油餅乾。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Kettle Brand 美國限定洋芋片</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">厚切酥脆</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">推薦海鹽醋（Sea Salt & Vinegar）或蜂蜜第戎芥末（Honey Dijon），厚切口感經典。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Snyder's 蝴蝶餅碎塊</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">重口味推薦</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">Pretzel Pieces｜推薦蜂蜜芥末洋蔥（Honey Mustard & Onion）與切達起司（Cheddar Cheese），配飲料超搭。</p>
+              </div>
+            </div>
+
+            <!-- 2. 美國特色咖啡、飲品與穀片 -->
+            <div class="text-xs font-medium text-accentTerra pt-2">2. 美國特色咖啡、飲品與穀片</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Starbucks 美國限定咖啡豆／即溶</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSage/20 text-accentSage whitespace-nowrap">價格實惠</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">家庭號咖啡豆、濾掛或 VIA 即溶咖啡包（Pike Place、Veranda 淺焙或季節限定）比台灣便宜許多。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Swiss Miss 棉花糖可可粉</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderWarm text-textMuted whitespace-nowrap">大盒裝划算</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">推薦買含大量迷你棉花糖版本的 Marshmallow Lovers 大盒裝，冬天沖泡超療癒。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1 sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">General Mills / Kellogg's 迷你穀片組合包（Fun Pack）</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">可愛分送</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">一盒內有 8–10 種美式經典早餐麥片（Froot Loops、Lucky Charms、Cinnamon Toast Crunch 等）迷你小盒裝。</p>
+              </div>
+            </div>
+
+            <!-- 3. 順手補貨的生活小物與伴手禮 -->
+            <div class="text-xs font-medium text-accentLavender pt-2">3. 順手補貨的生活小物與伴手禮</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Burt's Bees（小蜜蜂爺爺）護唇膏</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentLavender/15 text-accentLavender whitespace-nowrap">價格親民</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">經典蜂蠟或石榴口味護唇膏多入組合禮盒，體積小、非常適合當伴手禮。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">Tree Hut 身體磨砂膏（Shea Sugar Scrub）</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentTerra/15 text-accentTerra whitespace-nowrap">需放托運</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">歐美超紅平價身體磨砂膏，多種水果與香草香氣，罐裝超過 100ml 需放托運行李。</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderWarm space-y-1 sm:col-span-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-textMain">NYC 紐約紀念品專區（42 街 Target 專屬區）</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-accentSky/15 text-accentSky whitespace-nowrap">價格透明</span>
+                </div>
+                <p class="text-xs text-textMuted leading-relaxed">時代廣場 Target 設有專門一區販售 I ❤️ NY 馬克杯、磁鐵、鑰匙圈、紐約大學／洋基隊運動帽與 T-shirt，比外面紀念品店透明划算。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊三：帶回台灣海關「避雷提醒」 -->
+        <div class="bg-bgCard border border-accentCoral/50 rounded-2xl p-5 sm:p-6 space-y-3.5">
+          <div class="border-b border-borderWarm pb-2.5">
+            <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">CUSTOMS & LUGGAGE RULES</span>
+            <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">⚠️ 帶回台灣海關的「避雷提醒」（超重要！）</h2>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-[13px] text-textMuted leading-relaxed">
+            <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex gap-3 items-start">
+              <span class="text-accentCoral font-semibold">01</span>
+              <div>
+                <strong class="text-textMain font-medium">任何含肉類成分的食品（嚴禁攜帶）</strong>：肉乾（Beef Jerky）、肉鬆、含火腿／培根碎的零食或濃湯包、肉醬罐頭皆不可帶回台灣（違規攜帶豬肉製品罰款極高）。
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex gap-3 items-start">
+              <span class="text-accentCoral font-semibold">02</span>
+              <div>
+                <strong class="text-textMain font-medium">新鮮蔬果與未煮熟蛋類</strong>：在超市買的蘋果、草莓、藍莓、生菜沙拉等，搭機前務必在紐約吃完。
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex gap-3 items-start">
+              <span class="text-accentTerra font-semibold">03</span>
+              <div>
+                <strong class="text-textMain font-medium">液體與醬料類超過 100ml 必須放托運</strong>：像 <span class="text-textMain">Cookie Butter 抹醬、楓糖漿、橄欖油、松露醬、Tree Hut 磨砂膏</span> 等皆屬液體／凝膠類，務必放進大行李箱托運，不可手提上飛機。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 頁籤 6：退房與提醒 ==================== -->
       <section id="view-checkout" class="hidden space-y-4">
         <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-2">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-accentSky/15 text-accentSky border border-accentSky/35">
@@ -1381,7 +1934,7 @@
       }
     };
 
-    // 2. 每日行程完整資料 (Day 0 ~ Day 5，保留所有早午餐時間不變，將各區精華推薦融入寬鬆時段)
+    // 2. 每日行程完整資料 (Day 0 ~ Day 5)
     const ITINERARY_DAYS = [
       {
         dayIndex: 0,
@@ -1411,7 +1964,7 @@
           {
             time: '11:00–12:00',
             title: '早午餐時光',
-            note: '買貝果(Bagel to Sandwich)與咖啡(Bluestone Lane)回去吃，或直接叫外送。',
+            note: '買貝果(Bagel to Sandwich / Ess-a-Bagel)與咖啡(Bluestone Lane)回去吃，或直接叫外送。',
             locationId: 'hilton',
             pinNumber: 1,
             shortcutTab: 'food',
@@ -1537,14 +2090,14 @@
           {
             time: '16:30–18:30',
             title: '往北返回切爾西逛 Trader Joe\'s ＆ 回飯店放貨',
-            note: '1. Trader Joe\'s（切爾西／格林威治村交界一帶。<br>2. 回飯店放戰利品、整理行李空間並稍作休息。',
+            note: '1. Trader Joe\'s（切爾西／格林威治村交界一帶）採買人氣零食與伴手禮。<br>2. 回飯店放戰利品、整理行李空間並稍作休息。',
             locations: [
               { locationId: 'trader_joes', pinNumber: 6 },
               { locationId: 'hilton', pinNumber: 7 }
             ],
             shortcuts: [
-              { tab: 'souvenirs', label: '查看切爾西咖啡廳 →' },
-              { tab: 'food', label: '查看切爾西周邊餐廳 →' }
+              { tab: 'supermarket', label: '前往超市採買清單 (Trader Joe\'s) →' },
+              { tab: 'souvenirs', label: '查看切爾西咖啡廳 →' }
             ]
           },
           {
@@ -1577,14 +2130,16 @@
           {
             time: '12:00–16:00',
             title: '雀兒喜市場、小島公園 ＆ 高線公園高空散步',
-            note: '1. 雀兒喜市場逛特色小店、吃午餐與喝咖啡（Café Chelsea / 787 Coffee / Fellini Coffee）。<br>2. 順路散步小島公園(Little Island)、高線公園(The High Line)。',
+            note: '1. 雀兒喜市場逛特色小店、吃午餐（龍蝦堡／Tacos／甜甜圈）與喝咖啡。<br>2. 順路散步小島公園(Little Island)、高線公園(The High Line)。',
             locations: [
               { locationId: 'chelsea_market', pinNumber: 2 },
               { locationId: 'little_island', pinNumber: 3 },
               { locationId: 'high_line', pinNumber: 4 }
             ],
-            shortcutTab: 'souvenirs',
-            shortcutLabel: '查看切爾西散步與咖啡清單 →'
+            shortcuts: [
+              { tab: 'chelsea', label: '前往雀兒喜市場攻略 →' },
+              { tab: 'souvenirs', label: '查看切爾西散步與咖啡清單 →' }
+            ]
           },
           {
             time: '16:00–17:30',
@@ -1625,15 +2180,15 @@
           {
             time: '11:00–18:30',
             title: '中城建築巡禮（圖書館／中央車站）＋輕鬆小購物',
-            note: '1. 飯店附近吃早午餐（Los Tacos No. 1）、喝咖啡（WatchHouse 5th Ave.）。<br>2. 參觀紐約公共圖書館、萊恩公園(Bryant Park)、中央車站(Grand Central)。<br>3. 第五大道輕鬆逛逛、吃點心或晚餐。',
+            note: '1. 飯店附近吃早午餐（Los Tacos No. 1）、喝咖啡（WatchHouse 5th Ave.）。<br>2. 參觀紐約公共圖書館、布萊恩公園(Bryant Park)、中央車站(Grand Central)。<br>3. 第五大道與對面 Target 輕鬆逛逛、補買伴手禮或吃晚餐。',
             locations: [
               { locationId: 'nypl_bryant', pinNumber: 2 },
               { locationId: 'grand_central', pinNumber: 3 },
               { locationId: 'fifth_ave', pinNumber: 4 }
             ],
             shortcuts: [
-              { tab: 'food', label: '查看步行美食清單 →' },
-              { tab: 'souvenirs', label: '查看中城步行圈與第五大道清單 →' }
+              { tab: 'supermarket', label: '前往超市採買清單 (Target) →' },
+              { tab: 'food', label: '查看步行美食清單 →' }
             ]
           },
           {
@@ -1667,7 +2222,7 @@
       renderChecklists();
     });
 
-    // 6. 切換主分頁 (藝廊極簡底線分頁樣式)
+    // 6. 切換主分頁 (支援 6 個分頁)
     function switchMainTab(tabName) {
       currentTab = tabName;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1677,11 +2232,14 @@
         btn.classList.add('border-transparent', 'text-textMuted');
       });
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.classList.remove('border-transparent', 'text-textMuted');
-      activeBtn.classList.add('border-accentAmber', 'text-textMain');
+      if (activeBtn) {
+        activeBtn.classList.remove('border-transparent', 'text-textMuted');
+        activeBtn.classList.add('border-accentAmber', 'text-textMain');
+      }
 
-      ['itinerary', 'food', 'souvenirs', 'checkout'].forEach(name => {
+      ['itinerary', 'food', 'souvenirs', 'chelsea', 'supermarket', 'checkout'].forEach(name => {
         const el = document.getElementById(`view-${name}`);
+        if (!el) return;
         if (name === tabName) {
           el.classList.remove('hidden');
         } else {
@@ -1727,12 +2285,10 @@
       const container = document.getElementById('day-detail-container');
 
       const itemsHtml = day.items.map((item) => {
-        // 支援單一地點 (locationId) 與多地點 (locations 陣列)
         const locList = item.locations
           ? item.locations.map(entry => ({ loc: LOCATIONS[entry.locationId], pinNumber: entry.pinNumber })).filter(x => x.loc)
           : (item.locationId && LOCATIONS[item.locationId] ? [{ loc: LOCATIONS[item.locationId], pinNumber: item.pinNumber }] : []);
 
-        // 支援單一捷徑 (shortcutTab) 與多捷徑 (shortcuts 陣列)
         const shortcutList = item.shortcuts
           ? item.shortcuts
           : (item.shortcutTab ? [{ tab: item.shortcutTab, label: item.shortcutLabel }] : []);
