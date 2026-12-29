@@ -106,6 +106,10 @@
             class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
             退房與提醒
           </button>
+          <button onclick="switchMainTab('expenses')" id="tab-btn-expenses"
+            class="main-tab-btn pb-3 border-b-2 border-transparent text-textMuted hover:text-textMain text-xs sm:text-sm font-medium transition-all">
+            記帳分帳
+          </button>
         </div>
       </nav>
     </div>
@@ -145,7 +149,6 @@
             <div>
               <span class="text-[11px] font-medium tracking-wider text-accentCoral uppercase">DELIVERY & LATE NIGHT</span>
               <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">深夜外送與宵夜精選</h2>
-              <p class="text-xs text-textMuted mt-1">
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=Hilton+New+York+Times+Square" target="_blank" rel="noopener noreferrer"
               class="px-3 py-1.5 rounded-full text-xs font-medium bg-accentSage/15 text-accentSage border border-accentSage/40 hover:brightness-110 transition">
@@ -787,7 +790,6 @@
           <div class="border-b border-borderWarm pb-2.5">
             <span class="text-[11px] font-medium tracking-wider text-accentTerra uppercase">SHOPPING & WALKING SPOTS</span>
             <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">各區逛街與順路散步清單</h2>
-            <p class="text-xs text-textMuted mt-1">
           </div>
 
           <div class="space-y-3 text-xs sm:text-sm">
@@ -1810,7 +1812,100 @@
           </div>
         </div>
       </section>
+<!-- ==================== 頁籤 7：記帳分帳 (YuChen / HuiShan / TszTing) ==================== -->
+      <section id="view-expenses" class="hidden space-y-5">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
+          即時同步至 Google 試算表。選擇 <span class="text-accentTerra font-medium">USD</span> 時，系統將自動抓取消費當天匯率換算台幣並計算分帳。
+        </p>
 
+        <!-- 新增帳目表單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-borderWarm pb-2.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-medium tracking-wider text-accentSage uppercase">ADD EXPENSE</span>
+              <h2 class="text-base sm:text-lg font-medium text-textMain mt-0.5">新增消費紀錄</h2>
+            </div>
+            <span id="expense-status" class="text-[11px] text-textMuted"></span>
+          </div>
+
+          <form onsubmit="submitExpense(event)" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-textMuted mb-1">日期</label>
+                <input type="date" id="exp-date" required
+                  class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage" />
+              </div>
+              <div>
+                <label class="block text-xs text-textMuted mb-1">項目名稱</label>
+                <input type="text" id="exp-item" placeholder="例：UberXL、Trader Joe's" required
+                  class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-textMuted mb-1">幣別</label>
+                <select id="exp-currency"
+                  class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage">
+                  <option value="USD">USD ($)</option>
+                  <option value="TWD">TWD (NT$)</option>
+                </select>
+              </div>
+              <div class="col-span-1 sm:col-span-2">
+                <label class="block text-xs text-textMuted mb-1">金額</label>
+                <input type="number" step="0.01" id="exp-amount" placeholder="0.00" required
+                  class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-textMuted mb-1">付款人（誰先墊）</label>
+                <select id="exp-payer"
+                  class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage">
+                  <option value="YuChen">YuChen</option>
+                  <option value="HuiShan">HuiShan</option>
+                  <option value="TszTing">TszTing</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-textMuted mb-1">分攤人（可複選）</label>
+                <div class="flex gap-3 pt-2 text-xs">
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="YuChen" checked /> YuChen</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="HuiShan" checked /> HuiShan</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="TszTing" checked /> TszTing</label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="exp-submit-btn"
+              class="w-full sm:w-auto px-5 py-2 rounded-full text-xs font-medium bg-accentSage text-[#121315] hover:opacity-90 transition">
+              ＋ 儲存至雲端帳本
+            </button>
+          </form>
+        </div>
+
+        <!-- 結算總覽卡片 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="border-b border-borderWarm pb-2.5 flex items-center justify-between">
+            <h3 class="text-sm font-medium text-textMain">💰 目前分帳結算（以台幣 TWD 計）</h3>
+            <button onclick="loadExpenses()" class="text-[11px] text-accentSky hover:underline">↻ 重新整理</button>
+          </div>
+          <div id="expense-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <!-- JS 動態計算 -->
+          </div>
+        </div>
+
+        <!-- 歷史明細清單 -->
+        <div class="bg-bgCard border border-borderWarm rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="border-b border-borderWarm pb-2.5">
+            <h3 class="text-sm font-medium text-textMain">🧾 消費明細</h3>
+          </div>
+          <div id="expense-list" class="space-y-2 text-xs">
+            <p class="text-textMuted">載入中...</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -2238,7 +2333,7 @@
         activeBtn.classList.add('border-accentAmber', 'text-textMain');
       }
 
-      ['itinerary', 'food', 'souvenirs', 'chelsea', 'supermarket', 'checkout'].forEach(name => {
+      ['itinerary', 'food', 'souvenirs', 'chelsea', 'supermarket', 'checkout', 'expenses'].forEach(name => {
         const el = document.getElementById(`view-${name}`);
         if (!el) return;
         if (name === tabName) {
@@ -2402,6 +2497,112 @@
       savedState[id] = isChecked;
       localStorage.setItem('nyc_5d5n_moma_checks_v2', JSON.stringify(savedState));
       renderChecklists();
+    }
+  // ==================== 記帳分帳模組 (Google Apps Script) ====================
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx-5K94JN4q-ngNunRb9U02gBBXulEPozcGhF3U6wNzIYvw-0c4iER0DsT5ZZuLM7PvxA/exec';
+    const MEMBERS = ['YuChen', 'HuiShan', 'TszTing'];
+
+    // 預設日期設為今天
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('exp-date');
+      if (dateInput) dateInput.valueAsDate = new Date();
+      if (GAS_URL.startsWith('https://')) loadExpenses();
+    });
+
+    async function loadExpenses() {
+      const listEl = document.getElementById('expense-list');
+      const sumEl = document.getElementById('expense-summary');
+      if (!GAS_URL.startsWith('https://')) {
+        listEl.innerHTML = '<p class="text-accentTerra">尚未填入 GAS_URL 網址，請先完成部署後替換。</p>';
+        return;
+      }
+      try {
+        const res = await fetch(GAS_URL);
+        const rows = await res.json();
+        if (!rows.length) {
+          listEl.innerHTML = '<p class="text-textMuted">目前還沒有任何消費紀錄。</p>';
+          sumEl.innerHTML = MEMBERS.map(m => `<div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm"><div class="text-textMuted">${m}</div><div class="text-sm font-medium text-textMain mt-0.5">NT$ 0</div></div>`).join('');
+          return;
+        }
+
+        // 計算每人淨額（正數代表應收、負數代表應付）
+        const balance = { YuChen: 0, HuiShan: 0, TszTing: 0 };
+        rows.forEach(r => {
+          const splitList = String(r.splitWith).split(',').map(s => s.trim()).filter(Boolean);
+          if (!splitList.length) return;
+          const share = r.twdAmount / splitList.length;
+          if (balance[r.payer] !== undefined) balance[r.payer] += r.twdAmount;
+          splitList.forEach(person => {
+            if (balance[person] !== undefined) balance[person] -= share;
+          });
+        });
+
+        sumEl.innerHTML = MEMBERS.map(m => {
+          const val = Math.round(balance[m]);
+          const color = val > 0 ? 'text-accentSage' : (val < 0 ? 'text-accentCoral' : 'text-textMuted');
+          const label = val > 0 ? `應收 NT$ ${val.toLocaleString()}` : (val < 0 ? `應付 NT$ ${Math.abs(val).toLocaleString()}` : '已結清 NT$ 0');
+          return `
+            <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm">
+              <div class="text-textMuted font-medium">${m}</div>
+              <div class="text-sm font-semibold mt-0.5 ${color}">${label}</div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.innerHTML = rows.slice().reverse().map(r => `
+          <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-textMain font-medium">${r.item} <span class="text-[11px] text-textMuted font-normal">· ${r.date}</span></div>
+              <div class="text-[11px] text-textMuted mt-0.5">${r.payer} 付款 · 分攤：${r.splitWith}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-textMain font-medium">NT$ ${Math.round(r.twdAmount).toLocaleString()}</div>
+              <div class="text-[11px] text-textMuted">${r.currency === 'USD' ? `$${r.amount} (匯率 ${r.rate})` : '台幣現金'}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        listEl.innerHTML = '<p class="text-accentCoral">讀取失敗，請確認 GAS 部署權限是否設為「所有人」。</p>';
+      }
+    }
+
+    async function submitExpense(e) {
+      e.preventDefault();
+      const splitWith = Array.from(document.querySelectorAll('.exp-split:checked')).map(cb => cb.value).join(', ');
+      if (!splitWith) return alert('請至少選擇一位分攤人！');
+
+      const btn = document.getElementById('exp-submit-btn');
+      const status = document.getElementById('expense-status');
+      btn.disabled = true;
+      btn.textContent = '儲存並換算匯率中...';
+      status.textContent = '寫入 Google 試算表中...';
+
+      const payload = {
+        date: document.getElementById('exp-date').value,
+        item: document.getElementById('exp-item').value,
+        currency: document.getElementById('exp-currency').value,
+        amount: document.getElementById('exp-amount').value,
+        payer: document.getElementById('exp-payer').value,
+        splitWith
+      };
+
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById('exp-item').value = '';
+        document.getElementById('exp-amount').value = '';
+        status.textContent = '已儲存！';
+        setTimeout(() => { loadExpenses(); status.textContent = ''; }, 1200);
+      } catch (err) {
+        status.textContent = '儲存失敗';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '＋ 儲存至雲端帳本';
+      }
     }
   </script>
 </body>
