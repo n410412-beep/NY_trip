@@ -1948,6 +1948,10 @@
           <div id="expense-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <!-- JS 動態計算 -->
           </div>
+          <!-- 新增：最佳轉帳建議明細 -->
+          <div id="expense-transfers" class="pt-3 mt-1 border-t border-borderWarm/60 space-y-2 text-xs">
+            <!-- JS 動態計算誰要轉給誰 -->
+          </div>
         </div>
 
         <!-- 歷史明細清單 -->
@@ -2618,12 +2622,14 @@
     async function loadExpenses() {
       const listEl = document.getElementById('expense-list');
       const sumEl = document.getElementById('expense-summary');
+      const transEl = document.getElementById('expense-transfers');
       try {
         const res = await fetch(GAS_URL);
         const rows = await res.json();
         if (!rows.length) {
           listEl.innerHTML = '<p class="text-textMuted">目前還沒有任何消費紀錄。</p>';
           sumEl.innerHTML = MEMBERS.map(m => `<div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm"><div class="text-textMuted">${m}</div><div class="text-sm font-medium text-textMain mt-0.5">NT$ 0</div></div>`).join('');
+          if (transEl) transEl.innerHTML = '';
           return;
         }
 
@@ -2646,6 +2652,52 @@
             </div>
           `;
         }).join('');
+
+        // 計算最少筆數的轉帳建議（誰要給誰多少錢）
+        if (transEl) {
+          const debtors = [];   // 欠錢的人（應付）
+          const creditors = []; // 墊錢的人（應收）
+          MEMBERS.forEach(m => {
+            const val = Math.round(balance[m]);
+            if (val < 0) debtors.push({ name: m, amount: Math.abs(val) });
+            else if (val > 0) creditors.push({ name: m, amount: val });
+          });
+
+          // 由金額大到小排序
+          debtors.sort((a, b) => b.amount - a.amount);
+          creditors.sort((a, b) => b.amount - a.amount);
+
+          const transfers = [];
+          let i = 0, j = 0;
+          while (i < debtors.length && j < creditors.length) {
+            const payAmt = Math.min(debtors[i].amount, creditors[j].amount);
+            if (payAmt > 0) {
+              transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: payAmt });
+            }
+            debtors[i].amount -= payAmt;
+            creditors[j].amount -= payAmt;
+            if (debtors[i].amount === 0) i++;
+            if (creditors[j].amount === 0) j++;
+          }
+
+          if (transfers.length === 0) {
+            transEl.innerHTML = '<div class="text-accentSage text-xs">🎉 目前所有帳目已全部結清！</div>';
+          } else {
+            transEl.innerHTML = `
+              <div class="text-[11px] font-medium text-textMuted mb-1.5">💸 結清轉帳建議（最少轉帳筆數）</div>
+              ${transfers.map(t => `
+                <div class="px-3 py-2 rounded-xl bg-bgBase/80 border border-borderWarm flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-textMain font-medium">
+                    <span class="text-accentCoral">${t.from}</span>
+                    <span class="text-textMuted text-[11px]">➔ 轉給</span>
+                    <span class="text-accentSage">${t.to}</span>
+                  </div>
+                  <div class="font-semibold text-textMain">NT$ ${t.amount.toLocaleString()}</div>
+                </div>
+              `).join('')}
+            `;
+          }
+        }
 
         listEl.innerHTML = rows.slice().reverse().map(r => `
           <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex flex-wrap items-center justify-between gap-2">
