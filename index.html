@@ -1812,10 +1812,10 @@
           </div>
         </div>
       </section>
-<!-- ==================== 頁籤 7：記帳分帳 (YuChen / HuiShan / TszTing) ==================== -->
+<!-- ==================== 頁籤 7：記帳分帳 (進階版) ==================== -->
       <section id="view-expenses" class="hidden space-y-5">
         <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed">
-          即時同步至 Google 試算表。選擇 <span class="text-accentTerra font-medium">USD</span> 時，系統將自動抓取消費當天匯率換算台幣並計算分帳。
+          支援多人湊錢付款、自訂金額分攤（如 45 / 45 / 10）與一鍵刪除明細，即時同步至 Google 試算表。
         </p>
 
         <!-- 新增帳目表單 -->
@@ -1828,7 +1828,8 @@
             <span id="expense-status" class="text-[11px] text-textMuted"></span>
           </div>
 
-          <form onsubmit="submitExpense(event)" class="space-y-3 text-xs sm:text-sm">
+          <form onsubmit="submitExpense(event)" class="space-y-4 text-xs sm:text-sm">
+            <!-- 基本資訊 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs text-textMuted mb-1">日期</label>
@@ -1837,7 +1838,7 @@
               </div>
               <div>
                 <label class="block text-xs text-textMuted mb-1">項目名稱</label>
-                <input type="text" id="exp-item" placeholder="例：UberXL、Trader Joe's" required
+                <input type="text" id="exp-item" placeholder="例：UberXL、晚餐、Trader Joe's" required
                   class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage" />
               </div>
             </div>
@@ -1852,34 +1853,87 @@
                 </select>
               </div>
               <div class="col-span-1 sm:col-span-2">
-                <label class="block text-xs text-textMuted mb-1">金額</label>
+                <label class="block text-xs text-textMuted mb-1">總金額</label>
                 <input type="number" step="0.01" id="exp-amount" placeholder="0.00" required
                   class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-textMuted mb-1">付款人（誰先墊）</label>
-                <select id="exp-payer"
+            <!-- 付款人設定（支援單人 / 多人湊錢） -->
+            <div class="p-3.5 rounded-xl bg-bgBase/60 border border-borderWarm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-medium text-textMain">付款人（誰先墊）</label>
+                <div class="flex gap-1.5 text-[11px]">
+                  <button type="button" onclick="setPayerMode('single')" id="btn-payer-single"
+                    class="px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40">單人</button>
+                  <button type="button" onclick="setPayerMode('multi')" id="btn-payer-multi"
+                    class="px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm">多人湊錢</button>
+                </div>
+              </div>
+              <div id="payer-single-box">
+                <select id="exp-payer-single"
                   class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderWarm text-textMain focus:outline-none focus:border-accentSage">
                   <option value="YuChen">YuChen</option>
                   <option value="HuiShan">HuiShan</option>
                   <option value="TszTing">TszTing</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs text-textMuted mb-1">分攤人（可複選）</label>
-                <div class="flex gap-3 pt-2 text-xs">
-                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="YuChen" checked /> YuChen</label>
-                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="HuiShan" checked /> HuiShan</label>
-                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="TszTing" checked /> TszTing</label>
+              <div id="payer-multi-box" class="hidden grid grid-cols-3 gap-2">
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">YuChen</span>
+                  <input type="number" step="0.01" id="payer-amt-YuChen" placeholder="0"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
+                </div>
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">HuiShan</span>
+                  <input type="number" step="0.01" id="payer-amt-HuiShan" placeholder="0"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
+                </div>
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">TszTing</span>
+                  <input type="number" step="0.01" id="payer-amt-TszTing" placeholder="0"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 分攤人設定（支援平均 / 自訂金額） -->
+            <div class="p-3.5 rounded-xl bg-bgBase/60 border border-borderWarm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-medium text-textMain">分攤人（怎麼分）</label>
+                <div class="flex gap-1.5 text-[11px]">
+                  <button type="button" onclick="setSplitMode('equal')" id="btn-split-equal"
+                    class="px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40">平均分攤</button>
+                  <button type="button" onclick="setSplitMode('custom')" id="btn-split-custom"
+                    class="px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm">依比例金額</button>
+                </div>
+              </div>
+              <div id="split-equal-box" class="flex flex-wrap gap-4 pt-1 text-xs">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="YuChen" checked /> YuChen</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="HuiShan" checked /> HuiShan</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exp-split accent-[#8DA897]" value="TszTing" checked /> TszTing</label>
+              </div>
+              <div id="split-custom-box" class="hidden grid grid-cols-3 gap-2">
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">YuChen</span>
+                  <input type="number" step="0.01" id="split-amt-YuChen" placeholder="例：45"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
+                </div>
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">HuiShan</span>
+                  <input type="number" step="0.01" id="split-amt-HuiShan" placeholder="例：45"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
+                </div>
+                <div>
+                  <span class="block text-[11px] text-textMuted mb-1">TszTing</span>
+                  <input type="number" step="0.01" id="split-amt-TszTing" placeholder="例：10"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-bgBase border border-borderWarm text-textMain text-xs" />
                 </div>
               </div>
             </div>
 
             <button type="submit" id="exp-submit-btn"
-              class="w-full sm:w-auto px-5 py-2 rounded-full text-xs font-medium bg-accentSage text-[#121315] hover:opacity-90 transition">
+              class="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-medium bg-accentSage text-[#121315] hover:opacity-90 transition">
               ＋ 儲存至雲端帳本
             </button>
           </form>
@@ -2498,24 +2552,72 @@
       localStorage.setItem('nyc_5d5n_moma_checks_v2', JSON.stringify(savedState));
       renderChecklists();
     }
-  // ==================== 記帳分帳模組 (Google Apps Script) ====================
+  // ==================== 記帳分帳模組 (最終完整版：多人付款/比例分攤/刪除) ====================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbx-5K94JN4q-ngNunRb9U02gBBXulEPozcGhF3U6wNzIYvw-0c4iER0DsT5ZZuLM7PvxA/exec';
     const MEMBERS = ['YuChen', 'HuiShan', 'TszTing'];
+    let payerMode = 'single';
+    let splitMode = 'equal';
 
-    // 預設日期設為今天
     window.addEventListener('DOMContentLoaded', () => {
       const dateInput = document.getElementById('exp-date');
       if (dateInput) dateInput.valueAsDate = new Date();
       if (GAS_URL.startsWith('https://')) loadExpenses();
     });
 
+    function setPayerMode(mode) {
+      payerMode = mode;
+      document.getElementById('payer-single-box').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('payer-multi-box').classList.toggle('hidden', mode !== 'multi');
+      document.getElementById('btn-payer-single').className = mode === 'single'
+        ? 'px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40'
+        : 'px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm';
+      document.getElementById('btn-payer-multi').className = mode === 'multi'
+        ? 'px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40'
+        : 'px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm';
+    }
+
+    function setSplitMode(mode) {
+      splitMode = mode;
+      document.getElementById('split-equal-box').classList.toggle('hidden', mode !== 'equal');
+      document.getElementById('split-custom-box').classList.toggle('hidden', mode !== 'custom');
+      document.getElementById('btn-split-equal').className = mode === 'equal'
+        ? 'px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40'
+        : 'px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm';
+      document.getElementById('btn-split-custom').className = mode === 'custom'
+        ? 'px-2.5 py-1 rounded-lg bg-accentSage/20 text-accentSage border border-accentSage/40'
+        : 'px-2.5 py-1 rounded-lg bg-bgCard text-textMuted border border-borderWarm';
+    }
+
+    // 解析字串 "YuChen:45, HuiShan:45, TszTing:10" 並按比例分配整筆 totalTwd
+    function parseAllocation(str, totalTwd) {
+      const result = {};
+      const parts = String(str).split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return result;
+      const isCustom = parts.some(p => p.includes(':'));
+      if (isCustom) {
+        let sumRaw = 0;
+        const rawMap = {};
+        parts.forEach(p => {
+          const [name, val] = p.split(':').map(x => x.trim());
+          const num = Number(val) || 0;
+          rawMap[name] = num;
+          sumRaw += num;
+        });
+        if (sumRaw > 0) {
+          Object.keys(rawMap).forEach(name => {
+            result[name] = (rawMap[name] / sumRaw) * totalTwd;
+          });
+        }
+      } else {
+        const share = totalTwd / parts.length;
+        parts.forEach(name => { result[name] = share; });
+      }
+      return result;
+    }
+
     async function loadExpenses() {
       const listEl = document.getElementById('expense-list');
       const sumEl = document.getElementById('expense-summary');
-      if (!GAS_URL.startsWith('https://')) {
-        listEl.innerHTML = '<p class="text-accentTerra">尚未填入 GAS_URL 網址，請先完成部署後替換。</p>';
-        return;
-      }
       try {
         const res = await fetch(GAS_URL);
         const rows = await res.json();
@@ -2525,16 +2627,12 @@
           return;
         }
 
-        // 計算每人淨額（正數代表應收、負數代表應付）
         const balance = { YuChen: 0, HuiShan: 0, TszTing: 0 };
         rows.forEach(r => {
-          const splitList = String(r.splitWith).split(',').map(s => s.trim()).filter(Boolean);
-          if (!splitList.length) return;
-          const share = r.twdAmount / splitList.length;
-          if (balance[r.payer] !== undefined) balance[r.payer] += r.twdAmount;
-          splitList.forEach(person => {
-            if (balance[person] !== undefined) balance[person] -= share;
-          });
+          const paidMap = parseAllocation(r.payer, r.twdAmount);
+          const splitMap = parseAllocation(r.splitWith, r.twdAmount);
+          Object.keys(paidMap).forEach(p => { if (balance[p] !== undefined) balance[p] += paidMap[p]; });
+          Object.keys(splitMap).forEach(p => { if (balance[p] !== undefined) balance[p] -= splitMap[p]; });
         });
 
         sumEl.innerHTML = MEMBERS.map(m => {
@@ -2553,11 +2651,17 @@
           <div class="p-3 rounded-xl bg-bgBase/80 border border-borderWarm flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-textMain font-medium">${r.item} <span class="text-[11px] text-textMuted font-normal">· ${r.date}</span></div>
-              <div class="text-[11px] text-textMuted mt-0.5">${r.payer} 付款 · 分攤：${r.splitWith}</div>
+              <div class="text-[11px] text-textMuted mt-0.5">付：${r.payer} ｜ 分：${r.splitWith}</div>
             </div>
-            <div class="text-right">
-              <div class="text-textMain font-medium">NT$ ${Math.round(r.twdAmount).toLocaleString()}</div>
-              <div class="text-[11px] text-textMuted">${r.currency === 'USD' ? `$${r.amount} (匯率 ${r.rate})` : '台幣現金'}</div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="text-textMain font-medium">NT$ ${Math.round(r.twdAmount).toLocaleString()}</div>
+                <div class="text-[11px] text-textMuted">${r.currency === 'USD' ? `$${r.amount} (匯率 ${r.rate})` : '台幣現金'}</div>
+              </div>
+              <button onclick="deleteExpense(${r.rowNumber}, '${String(r.item).replace(/'/g, '')}')"
+                class="px-2 py-1 rounded-lg text-[11px] text-accentCoral border border-accentCoral/30 hover:bg-accentCoral/15 transition">
+                刪除
+              </button>
             </div>
           </div>
         `).join('');
@@ -2568,8 +2672,44 @@
 
     async function submitExpense(e) {
       e.preventDefault();
-      const splitWith = Array.from(document.querySelectorAll('.exp-split:checked')).map(cb => cb.value).join(', ');
-      if (!splitWith) return alert('請至少選擇一位分攤人！');
+      const totalAmount = Number(document.getElementById('exp-amount').value);
+      if (totalAmount <= 0) return alert('請輸入大於 0 的總金額！');
+
+      // 整理付款人字串（單人 / 多人湊錢）
+      let payerStr = '';
+      if (payerMode === 'single') {
+        payerStr = document.getElementById('exp-payer-single').value;
+      } else {
+        const list = [];
+        let sum = 0;
+        MEMBERS.forEach(m => {
+          const v = Number(document.getElementById(`payer-amt-${m}`).value) || 0;
+          if (v > 0) { list.push(`${m}:${v}`); sum += v; }
+        });
+        if (Math.abs(sum - totalAmount) > 0.01) {
+          return alert(`付款人金額加總（${sum}）必須等於總金額（${totalAmount}）！`);
+        }
+        payerStr = list.join(', ');
+      }
+
+      // 整理分攤人字串（依金額比例自動分配含稅與服務費的總金額）
+      let splitStr = '';
+      if (splitMode === 'equal') {
+        const checked = Array.from(document.querySelectorAll('.exp-split:checked')).map(cb => cb.value);
+        if (!checked.length) return alert('請至少選擇一位分攤人！');
+        splitStr = checked.join(', ');
+      } else {
+        const list = [];
+        let sum = 0;
+        MEMBERS.forEach(m => {
+          const v = Number(document.getElementById(`split-amt-${m}`).value) || 0;
+          if (v > 0) { list.push(`${m}:${v}`); sum += v; }
+        });
+        if (sum <= 0) {
+          return alert('請至少輸入一位分攤人的金額或比例（大於 0）！');
+        }
+        splitStr = list.join(', ');
+      }
 
       const btn = document.getElementById('exp-submit-btn');
       const status = document.getElementById('expense-status');
@@ -2581,9 +2721,9 @@
         date: document.getElementById('exp-date').value,
         item: document.getElementById('exp-item').value,
         currency: document.getElementById('exp-currency').value,
-        amount: document.getElementById('exp-amount').value,
-        payer: document.getElementById('exp-payer').value,
-        splitWith
+        amount: totalAmount,
+        payer: payerStr,
+        splitWith: splitStr
       };
 
       try {
@@ -2595,6 +2735,10 @@
         });
         document.getElementById('exp-item').value = '';
         document.getElementById('exp-amount').value = '';
+        MEMBERS.forEach(m => {
+          document.getElementById(`payer-amt-${m}`).value = '';
+          document.getElementById(`split-amt-${m}`).value = '';
+        });
         status.textContent = '已儲存！';
         setTimeout(() => { loadExpenses(); status.textContent = ''; }, 1200);
       } catch (err) {
@@ -2604,6 +2748,20 @@
         btn.textContent = '＋ 儲存至雲端帳本';
       }
     }
-  </script>
+
+    async function deleteExpense(rowNumber, itemName) {
+      if (!confirm(`確定要刪除「${itemName}」這筆紀錄嗎？`)) return;
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ action: 'delete', rowNumber })
+        });
+        setTimeout(() => loadExpenses(), 1000);
+      } catch (err) {
+        alert('刪除失敗，請稍後再試。');
+      }
+    }
 </body>
 </html>
